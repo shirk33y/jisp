@@ -1,11 +1,5 @@
-use std::{
-    collections::HashSet,
-    fs,
-    path::{Path, PathBuf},
-};
+use std::{fs, path::PathBuf};
 
-use jisp_core::{Node, SourceId, SyntaxParser};
-use jisp_syntax_lisp::LispParser;
 use serde::Deserialize;
 
 #[derive(Deserialize)]
@@ -15,7 +9,6 @@ struct InventoryRow {
     runner: String,
     area: String,
     source_fixture: String,
-    portable_test_id: Option<String>,
     backend_obligation: String,
     interpreter_result: String,
     native_status: String,
@@ -37,7 +30,6 @@ fn native_inventory_is_backed_by_fixtures_tests_and_docs() {
     for heading in [
         "id",
         "source fixture",
-        "portable test id",
         "backend obligation",
         "native expectation",
     ] {
@@ -46,8 +38,6 @@ fn native_inventory_is_backed_by_fixtures_tests_and_docs() {
             "docs/NATIVE.md is missing `{heading}`"
         );
     }
-    let portable_tests = portable_test_ids(&root);
-    let mut linked_portable_tests = HashSet::new();
 
     for row in inventory {
         assert!(
@@ -87,23 +77,11 @@ fn native_inventory_is_backed_by_fixtures_tests_and_docs() {
                 row.test_name
             );
         }
-        if let Some(portable_test_id) = row.portable_test_id {
-            assert!(
-                portable_tests.contains(&portable_test_id),
-                "{} links missing portable test `{portable_test_id}`",
-                row.id
-            );
-            assert!(
-                linked_portable_tests.insert(portable_test_id.clone()),
-                "portable test `{portable_test_id}` is linked by more than one inventory row"
-            );
-        } else {
-            assert!(
-                row.notes.starts_with("native-only:"),
-                "{} has no portable test ID and must explain its native-only coverage",
-                row.id
-            );
-        }
+        assert!(
+            row.notes.starts_with("native-only:"),
+            "{} must describe native integration coverage",
+            row.id
+        );
         assert!(
             docs.contains(&format!("| {} |", row.id)),
             "{} is absent from docs/NATIVE.md",
@@ -112,35 +90,59 @@ fn native_inventory_is_backed_by_fixtures_tests_and_docs() {
     }
 }
 
-fn portable_test_ids(root: &Path) -> HashSet<String> {
-    let fixtures = root.join("tests/language");
-    let mut ids = HashSet::new();
-    for entry in fs::read_dir(&fixtures).unwrap() {
-        let path = entry.unwrap().path();
-        if path.extension().and_then(|extension| extension.to_str()) != Some("lisp") {
-            continue;
-        }
-        let source = fs::read_to_string(&path).unwrap();
-        let nodes = LispParser.parse_module(SourceId(0), &source).unwrap();
-        for node in nodes {
-            let Some(items) = node.as_form() else {
-                continue;
-            };
-            if !matches!(
-                items.first().and_then(Node::as_symbol),
-                Some("test" | "test-error")
-            ) {
-                continue;
-            }
-            let name = items
-                .get(1)
-                .and_then(Node::as_string)
-                .expect("portable test must have a string name");
-            let relative = path.strip_prefix(root).unwrap().to_string_lossy();
-            let id = format!("{}::{name}", relative.replace('\\', "/"));
-            assert!(ids.insert(id.clone()), "duplicate portable test ID `{id}`");
-        }
-    }
-    assert!(!ids.is_empty(), "portable test registry is empty");
-    ids
+#[path = "support/portable_inventory.rs"]
+mod portable_inventory;
+
+#[test]
+fn every_portable_test_has_exactly_one_backend_obligation() {
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let cases = portable_inventory::corpus(&root);
+    portable_inventory::validate(&portable_inventory::inventory(), &cases).unwrap();
+}
+
+#[test]
+fn portable_inventory_rejects_missing_duplicate_and_unknown_ids() {
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let cases = portable_inventory::corpus(&root);
+    let rows = portable_inventory::inventory();
+    let mut missing = rows.clone();
+    let removed = missing.remove(0);
+    let error = portable_inventory::validate(&missing, &cases).unwrap_err();
+    assert!(error.contains("unclassified portable tests"));
+    assert!(error.contains(&removed.portable_test_id));
+    let mut duplicate = rows.clone();
+    duplicate.push(rows[0].clone());
+    assert!(portable_inventory::validate(&duplicate, &cases)
+        .unwrap_err()
+        .contains("duplicate portable classification"));
+    let mut unknown = rows.clone();
+    unknown[0].portable_test_id = "tests/language/missing.lisp::missing".to_owned();
+    assert!(portable_inventory::validate(&unknown, &cases)
+        .unwrap_err()
+        .contains("unknown portable test"));
+}
+
+#[test]
+fn portable_inventory_requires_rejection_evidence_and_honest_frontend_status() {
+    use portable_inventory::Obligation;
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let cases = portable_inventory::corpus(&root);
+    let mut rows = portable_inventory::inventory();
+    let rejection = rows
+        .iter_mut()
+        .find(|row| row.backend_obligation == Obligation::IntentionallyRejected)
+        .unwrap();
+    rejection.expected_diagnostic = None;
+    assert!(portable_inventory::validate(&rows, &cases)
+        .unwrap_err()
+        .contains("rejection needs an expected diagnostic"));
+    let mut rows = portable_inventory::inventory();
+    let frontend = rows
+        .iter_mut()
+        .find(|row| cases[&row.portable_test_id].source.is_none())
+        .unwrap();
+    frontend.backend_obligation = Obligation::Supported;
+    assert!(portable_inventory::validate(&rows, &cases)
+        .unwrap_err()
+        .contains("frontend test-error must be interpreter-only"));
 }

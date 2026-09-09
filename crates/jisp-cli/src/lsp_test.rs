@@ -133,7 +133,10 @@ fn definition_resolves_a_qualified_import() {
     let uri = format!("file://{}", main.display());
     let definition = lsp_definition(&uri, text, 1, 29).unwrap();
 
-    assert_eq!(definition["uri"], format!("file://{}", math.display()));
+    assert_eq!(
+        definition["uri"],
+        format!("file://{}", math.canonicalize().unwrap().display())
+    );
     assert_eq!(definition["range"]["start"]["line"], 0);
     let _ = std::fs::remove_dir_all(&directory);
 }
@@ -154,7 +157,10 @@ fn definition_resolves_an_imported_macro() {
     let position = text.lines().nth(1).unwrap().find("m.wrap").unwrap() + 2;
     let definition = lsp_definition(&uri, text, 1, position).unwrap();
 
-    assert_eq!(definition["uri"], format!("file://{}", macros.display()));
+    assert_eq!(
+        definition["uri"],
+        format!("file://{}", macros.canonicalize().unwrap().display())
+    );
     assert_eq!(definition["range"]["start"]["line"], 0);
     let _ = std::fs::remove_dir_all(&directory);
 }

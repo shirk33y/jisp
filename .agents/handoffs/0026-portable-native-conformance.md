@@ -1,50 +1,48 @@
 # Portable/native conformance handoff
 
-## Goal
+## Current contract
 
-Make portable language fixtures the semantic source of truth for native
-conformance without pretending every Jisp program belongs to the native subset.
+`docs/portable-native-support.json` assigns exactly one backend obligation to
+every named test in `tests/language/*.lisp`. Each row gives a reason. Rejection
+rows also give the expected Jisp diagnostic.
 
-## Contract
+`docs/native-support.json` separately owns the 25 native integration contracts.
+Those fixtures prove concrete ABI, helper, import, or proc-macro behavior.
+They no longer claim parity with different portable tests through thematic IDs.
 
-- A named `test` or `test-error` form has a deterministic stable ID derived
-  from fixture path and test name.
-- `docs/native-support.json` owns the backend obligation for each linked ID:
-  `supported`, `intentionally-rejected`, or `interpreter-only`.
-- A supported row runs the canonical source through the interpreter and native
-  facade, then compares structural observable output.
-- An intentionally rejected row proves the documented Jisp diagnostic through
-  downstream native compilation.
-- Native-only fixtures are retained only for proc-macro, concrete ABI, or
-  generated-diagnostic integration. They are not substitutes for semantic
-  coverage.
+## Implemented
 
-## Current state
+- `native_contract.rs` checks inventory completeness and rejects missing,
+  duplicate, or unknown portable IDs and incomplete rejection evidence.
+- `native_portable.rs` runs the original canonical assertion with all fixture
+  definitions through the interpreter and the declared native path.
+- Six canonical programs compile and return the same boolean assertion outcome.
+- Sixty programs pass in the interpreter and require their source-specific
+  downstream Jisp rejection. Their fixture modules contain polymorphic helpers.
+- Five frontend `test-error` cases remain interpreter-only. The portable runner
+  checks them in all four syntaxes.
+- The separate integration runner still executes all 25 native ABI/helper rows.
+- The two imported-definition LSP tests compare canonical file paths. Standard
+  workspace tests no longer need a canonical `TMPDIR` workaround on macOS.
 
-- `tests/language/*.lisp` plus generated JSON/YAML/WS fixtures already provide
-  named portable tests and Cargo-visible registration.
-- `docs/native-support.json` already inventories support/rejection boundaries.
-- Native differential and compile-fail tests still use mostly separate
-  fixtures. The missing work is the explicit link between inventory rows and
-  portable test IDs.
+## Next useful slice
 
-## Suggested implementation order
+Add isolated monomorphic portable fixtures for existing concrete helper
+contracts. Start with collection bounds, callback failure paths, immutable
+updates, and numeric edges. Retain the original generic fixture programs and
+their rejection evidence.
 
-1. Extend the portable fixture build-time registry to expose the deterministic
-   ID in addition to its Cargo test name.
-2. Add optional `portable_test_id` and `backend_obligation` fields to the
-   native inventory schema and contract test.
-3. Migrate one supported scalar/list row and one rejected UI/open-row row end
-   to end, including clear failure messages.
-4. Generate or invoke native parity/diagnostic checks from the inventory.
-5. Migrate remaining semantic rows; keep only genuine native integration tests
-   outside the portable corpus.
-6. Update `docs/NATIVE.md` from the checked inventory and run the full suite.
+The current 60 rejections describe complete modules. They do not imply that
+every operator in those assertions lacks native support. Do not specialize or
+remove fixture definitions silently to turn a rejection into a supported row.
 
-## Guardrails
+## Validation
 
-- Do not change Jisp source syntax or make native support implicit.
-- Do not force UI/effects or other intentionally interpreter-only behaviour
-  through codegen.
-- Keep the interpreter as the reference implementation.
-- Preserve Cargo filtering of individual portable tests.
+Run the complete workspace and macro suites as documented in
+[TESTING.md](../../docs/TESTING.md). The macro suite includes the native portable
+runner and inventory regression tests. Browser and external capability-host
+checks remain separate validation gates.
+
+The implementation queue is [TODO.md](../../TODO.md). Native support and
+compatibility live in [NATIVE.md](../../docs/NATIVE.md) and
+[STABILITY.md](../../docs/STABILITY.md).

@@ -9,7 +9,7 @@ conformance tests, and diagnostics remain compatible together.
 | Lisp/JSON/YAML/ws normalization | experimental | equivalent portable fixtures retain AST/IR meaning |
 | Interpreter | reference | defines observable Jisp semantics |
 | `jisp_macros::{lisp_file!, lisp_expr!}` | supported embedding surface | source diagnostics and import tracking are maintained |
-| Native Rust layouts | experimental concrete ABI | only [native inventory rows](NATIVE.md) are supported; no `Value` fallback |
+| Native Rust layouts | experimental concrete ABI | [native inventories](NATIVE.md) define support and rejection evidence; no `Value` fallback |
 | Generated Rust dependencies | explicit | callers declare `indexmap` and `num-bigint` when generated output needs them |
 | CLI, LSP, and package metadata | experimental | may evolve separately from source semantics |
 
@@ -20,8 +20,9 @@ conformance tests, and diagnostics remain compatible together.
 - A deprecated supported macro/source form remains accepted for at least one
   published minor release unless a correctness or security issue requires an
   earlier removal.
-- New native support is additive only after its inventory row, differential
-  test, compile-fail boundary, and `NATIVE.md` entry agree.
+- New native support requires consistent inventory, differential, rejection,
+  and documentation evidence. Portable classifications describe complete fixture
+  programs. Native integration rows describe their specific ABI/helper fixtures.
 
 ## Embedding compatibility
 

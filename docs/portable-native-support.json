@@ -1,0 +1,417 @@
+[
+  {
+    "portable_test_id": "tests/language/bigint.lisp::bigint constructor preserves values beyond int range",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `decimal` yet"
+  },
+  {
+    "portable_test_id": "tests/language/bigint.lisp::bigint arithmetic stays arbitrary precision",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `decimal` yet"
+  },
+  {
+    "portable_test_id": "tests/language/bigint.lisp::bigint euclidean division and modulo match int semantics",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `decimal` yet"
+  },
+  {
+    "portable_test_id": "tests/language/bigint.lisp::bigint comparisons and math helpers use bigint ordering",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `decimal` yet"
+  },
+  {
+    "portable_test_id": "tests/language/bigint.lisp::bigints compose inside lists objects and conditionals",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `decimal` yet"
+  },
+  {
+    "portable_test_id": "tests/language/bug-boundaries.lisp::if and boolean forms do not evaluate dead divide-by-zero branches",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `collect-tail` yet"
+  },
+  {
+    "portable_test_id": "tests/language/bug-boundaries.lisp::result callbacks are not evaluated on preserved branches",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `collect-tail` yet"
+  },
+  {
+    "portable_test_id": "tests/language/bug-boundaries.lisp::unicode string length and slice use character boundaries",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `collect-tail` yet"
+  },
+  {
+    "portable_test_id": "tests/language/bug-boundaries.lisp::list bounds distinguish negative reverse and empty-at-end slices",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `collect-tail` yet"
+  },
+  {
+    "portable_test_id": "tests/language/bug-boundaries.lisp::variadic functions and rest patterns bind empty tails",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `collect-tail` yet"
+  },
+  {
+    "portable_test_id": "tests/language/bug-boundaries.lisp::object updates keep order and missing deletes are no-ops",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `collect-tail` yet"
+  },
+  {
+    "portable_test_id": "tests/language/case-patterns.lisp::variant case binds payload fields",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `nested-object-state` yet"
+  },
+  {
+    "portable_test_id": "tests/language/case-patterns.lisp::list patterns can nest and bind rest",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `nested-object-state` yet"
+  },
+  {
+    "portable_test_id": "tests/language/case-patterns.lisp::object patterns can nest and refine literals",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `nested-object-state` yet"
+  },
+  {
+    "portable_test_id": "tests/language/case-patterns.lisp::literal and wildcard branches keep case exhaustive",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `nested-object-state` yet"
+  },
+  {
+    "portable_test_id": "tests/language/case-patterns.lisp::case guards dispatch before unguarded fallback",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `nested-object-state` yet"
+  },
+  {
+    "portable_test_id": "tests/language/case-patterns.lisp::or patterns share payload bindings across alternatives",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `nested-object-state` yet"
+  },
+  {
+    "portable_test_id": "tests/language/case-patterns.lisp::redundant guarded branch after catch-all is rejected",
+    "backend_obligation": "interpreter-only",
+    "reason": "Frontend rejection before native codegen. The portable runner checks the lowering/type diagnostic in all four syntaxes."
+  },
+  {
+    "portable_test_id": "tests/language/case-patterns.lisp::non-exhaustive finite list case is rejected",
+    "backend_obligation": "interpreter-only",
+    "reason": "Frontend rejection before native codegen. The portable runner checks the lowering/type diagnostic in all four syntaxes."
+  },
+  {
+    "portable_test_id": "tests/language/case-patterns.lisp::raw macro-import must be resolved before lowering",
+    "backend_obligation": "interpreter-only",
+    "reason": "Frontend rejection before native codegen. The portable runner checks the lowering/type diagnostic in all four syntaxes."
+  },
+  {
+    "portable_test_id": "tests/language/core-control.lisp::let bindings are sequential and inner scopes shadow",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `describe-truth` yet"
+  },
+  {
+    "portable_test_id": "tests/language/core-control.lisp::do returns the last expression",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `describe-truth` yet"
+  },
+  {
+    "portable_test_id": "tests/language/core-control.lisp::boolean forms compose inside conditionals",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `describe-truth` yet"
+  },
+  {
+    "portable_test_id": "tests/language/core-control.lisp::not only flips boolean truth",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `describe-truth` yet"
+  },
+  {
+    "portable_test_id": "tests/language/core-control.lisp::only false and null are falsey",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `describe-truth` yet"
+  },
+  {
+    "portable_test_id": "tests/language/functions-scope.lisp::closures capture lexical bindings",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `apply-twice` yet"
+  },
+  {
+    "portable_test_id": "tests/language/functions-scope.lisp::higher order functions accept returned closures",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `apply-twice` yet"
+  },
+  {
+    "portable_test_id": "tests/language/functions-scope.lisp::variadic functions bind remaining arguments as a list",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `apply-twice` yet"
+  },
+  {
+    "portable_test_id": "tests/language/functions-scope.lisp::recursive definitions work with typed modules",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `apply-twice` yet"
+  },
+  {
+    "portable_test_id": "tests/language/functions-scope.lisp::folded helper keeps accumulator and item types distinct",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `apply-twice` yet"
+  },
+  {
+    "portable_test_id": "tests/language/list-pipeline.lisp::map, filter, and fold compose",
+    "backend_obligation": "supported",
+    "reason": "The canonical assertion and all fixture definitions compile through the native facade. Compare its boolean outcome with the interpreter."
+  },
+  {
+    "portable_test_id": "tests/language/lists.lisp::list shape helpers return values and result edges",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `classify-list` yet"
+  },
+  {
+    "portable_test_id": "tests/language/lists.lisp::empty list first and last return err values",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `classify-list` yet"
+  },
+  {
+    "portable_test_id": "tests/language/lists.lisp::list get and slice report bounds as result values",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `classify-list` yet"
+  },
+  {
+    "portable_test_id": "tests/language/lists.lisp::list concatenation prepend and append preserve order",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `classify-list` yet"
+  },
+  {
+    "portable_test_id": "tests/language/lists.lisp::list updates do not mutate an aliased input",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `classify-list` yet"
+  },
+  {
+    "portable_test_id": "tests/language/lists.lisp::list predicates use structural equality",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `classify-list` yet"
+  },
+  {
+    "portable_test_id": "tests/language/lists.lisp::list case supports empty exact and rest patterns",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `classify-list` yet"
+  },
+  {
+    "portable_test_id": "tests/language/lists.lisp::list pipeline combines map filter and fold",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `classify-list` yet"
+  },
+  {
+    "portable_test_id": "tests/language/macros-quote.lisp::portable runner expands quote and user macros before lowering",
+    "backend_obligation": "supported",
+    "reason": "The canonical assertion and all fixture definitions compile through the native facade. Compare its boolean outcome with the interpreter."
+  },
+  {
+    "portable_test_id": "tests/language/numbers-strings.lisp::integer division modes are explicit in portable lisp",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `csv-row` yet"
+  },
+  {
+    "portable_test_id": "tests/language/numbers-strings.lisp::float math helpers compose without integer coercion",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `csv-row` yet"
+  },
+  {
+    "portable_test_id": "tests/language/numbers-strings.lisp::string predicates and replacement build slugs",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `csv-row` yet"
+  },
+  {
+    "portable_test_id": "tests/language/numbers-strings.lisp::string split join and conversion cooperate",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `csv-row` yet"
+  },
+  {
+    "portable_test_id": "tests/language/numbers-strings.lisp::string templates interpolate and splice",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `csv-row` yet"
+  },
+  {
+    "portable_test_id": "tests/language/numbers-strings.lisp::string lines splice list items with newlines",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `csv-row` yet"
+  },
+  {
+    "portable_test_id": "tests/language/numbers-strings.lisp::string slice returns ok or err values",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `csv-row` yet"
+  },
+  {
+    "portable_test_id": "tests/language/objects-ui.lisp::field access reads statically known object keys",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `button-view` yet"
+  },
+  {
+    "portable_test_id": "tests/language/objects-ui.lisp::object set and delete are immutable data transforms",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `button-view` yet"
+  },
+  {
+    "portable_test_id": "tests/language/objects-ui.lisp::object get returns ok and missing key err values",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `button-view` yet"
+  },
+  {
+    "portable_test_id": "tests/language/objects-ui.lisp::object cat overlays later keys",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `button-view` yet"
+  },
+  {
+    "portable_test_id": "tests/language/objects-ui.lisp::object keys and values preserve insertion order",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `button-view` yet"
+  },
+  {
+    "portable_test_id": "tests/language/objects-ui.lisp::homogeneous objects convert explicitly to dynamic maps",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `button-view` yet"
+  },
+  {
+    "portable_test_id": "tests/language/objects-ui.lisp::object patterns refine boolean fields",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `button-view` yet"
+  },
+  {
+    "portable_test_id": "tests/language/objects-ui.lisp::ui shaped objects keep utility classes as boolean maps",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `button-view` yet"
+  },
+  {
+    "portable_test_id": "tests/language/parity-boundaries.lisp::nested list and object data remain values",
+    "backend_obligation": "supported",
+    "reason": "The canonical assertion and all fixture definitions compile through the native facade. Compare its boolean outcome with the interpreter."
+  },
+  {
+    "portable_test_id": "tests/language/parity-boundaries.lisp::unicode and escaped strings stay data",
+    "backend_obligation": "supported",
+    "reason": "The canonical assertion and all fixture definitions compile through the native facade. Compare its boolean outcome with the interpreter."
+  },
+  {
+    "portable_test_id": "tests/language/parity-boundaries.lisp::quote and unquote normalize before lowering",
+    "backend_obligation": "supported",
+    "reason": "The canonical assertion and all fixture definitions compile through the native facade. Compare its boolean outcome with the interpreter."
+  },
+  {
+    "portable_test_id": "tests/language/parity-boundaries.lisp::type failures keep a portable category",
+    "backend_obligation": "interpreter-only",
+    "reason": "Frontend rejection before native codegen. The portable runner checks the lowering/type diagnostic in all four syntaxes."
+  },
+  {
+    "portable_test_id": "tests/language/result-case-pipeline.lisp::case dispatch and result propagation",
+    "backend_obligation": "supported",
+    "reason": "The canonical assertion and all fixture definitions compile through the native facade. Compare its boolean outcome with the interpreter."
+  },
+  {
+    "portable_test_id": "tests/language/results-options.lisp::result map transforms ok and preserves err",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `normalize-count` yet"
+  },
+  {
+    "portable_test_id": "tests/language/results-options.lisp::result try chains ok and short circuits err",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `normalize-count` yet"
+  },
+  {
+    "portable_test_id": "tests/language/results-options.lisp::result map-err and recover normalize failures",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `normalize-count` yet"
+  },
+  {
+    "portable_test_id": "tests/language/results-options.lisp::option constructors participate in exhaustive case",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `normalize-count` yet"
+  },
+  {
+    "portable_test_id": "tests/language/results-options.lisp::use desugars callback-last result propagation",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `normalize-count` yet"
+  },
+  {
+    "portable_test_id": "tests/language/results-options.lisp::use supports callback functions with multiple bindings",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `normalize-count` yet"
+  },
+  {
+    "portable_test_id": "tests/language/ui.lisp::ui components render explicit attributes classes and repeated children",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `todo-list` yet"
+  },
+  {
+    "portable_test_id": "tests/language/ui.lisp::ui.result rejects raw objects in the command list",
+    "backend_obligation": "interpreter-only",
+    "reason": "Frontend rejection before native codegen. The portable runner checks the lowering/type diagnostic in all four syntaxes."
+  },
+  {
+    "portable_test_id": "tests/language/ws-layout-continuation.lisp::ws layout continuation preserves parent source order",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `inline-rest-params` yet"
+  },
+  {
+    "portable_test_id": "tests/language/ws-layout-continuation.lisp::ws inline ellipsis remains rest parameter syntax",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `inline-rest-params` yet"
+  },
+  {
+    "portable_test_id": "tests/language/ws-layout-continuation.lisp::ws inline ellipsis remains rest pattern syntax",
+    "backend_obligation": "intentionally-rejected",
+    "reason": "The complete fixture includes a polymorphic definition. Native codegen rejects that module even when the selected assertion does not call it.",
+    "expected_diagnostic": "native Rust code generation cannot classify layout: native codegen does not support polymorphic definition `inline-rest-params` yet"
+  }
+]

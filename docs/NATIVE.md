@@ -4,37 +4,46 @@
 parser, expander, lowerer, type checker, and `jisp-codegen-rust`. It is a
 concrete-layout subset, not a second interpreter and not a `Value` ABI.
 
-`docs/native-support.json` is the source of truth. The macro integration test
-checks every row against its fixture, owning test, portable-test ID, and the
-backend obligation in this table.
+Two inventories describe different test obligations:
 
-| id | source fixture | portable test id | backend obligation | native expectation |
-| --- | --- | --- | --- | --- |
-| scalars | differential.lisp | core-control: sequential `let` | supported | concrete scalar layouts |
-| strings-lists | differential.lisp | lists: concat/prepend/append | supported | `String`, `Vec<T>` |
-| list-callbacks | differential.lisp | list-pipeline: map/filter/fold | supported | typed callbacks |
-| closed-objects | differential.lisp | objects-ui: static field | supported | generated closed-row structs |
-| collection-snapshots | differential.lisp | objects-ui: immutable set/delete | supported | immutable snapshots |
-| homogeneous-dynamic-objects | differential.lisp | objects-ui: homogeneous dynamic map | supported | key dispatch over one field type |
-| maps | differential.lisp | objects-ui: stable keys/values | supported | `IndexMap<String, A>` |
-| list-get-boundaries | differential.lisp | — native-only | supported | concrete `ok`/`err` result branches |
-| list-slice-boundaries | differential.lisp | — native-only | supported | valid and out-of-bounds ranges |
-| empty-list-callbacks | differential.lisp | — native-only | supported | typed empty list after filter/map |
-| object-view-helpers | differential.lisp | — native-only | supported | `len`, `has`, keys, values, `to-map` |
-| map-view-helpers | differential.lisp | — native-only | supported | `cat`, `len`, `has`, keys, values |
-| pattern-fallback | differential.lisp | — native-only | supported | failed nested alternative reaches `_` |
-| functions-closures | differential.lisp | functions-scope: closures | supported | typed concrete calls/closures |
-| variadics | differential.lisp | functions-scope: rest list | supported | concrete `Vec<T>` rest values |
-| imports | imports/main.lisp | — native-only | supported | resolved, Cargo-tracked imports |
-| macros | macro-normalizer/main.lisp | macros-quote: expansion | supported | expansion before codegen |
-| result-helpers | differential.lisp | results-options: result map | supported | concrete result layouts |
-| option-case | differential.lisp | results-options: option case | supported | concrete option enum |
-| enum-case | differential.lisp | case-patterns: variant case | supported | generated Rust enum |
-| patterns | differential.lisp | case-patterns: nested list | supported | structural native matches |
-| bigint | differential.lisp | bigint: arithmetic | supported | `num_bigint::BigInt` |
-| ui-values | unsupported_ui_html.lisp | ui: raw command object rejection | intentionally-rejected | Jisp diagnostic at macro expansion |
-| heterogeneous-dynamic-objects | collection-toolbox/unsupported.lisp | — native-only | intentionally-rejected | Jisp diagnostic at macro expansion |
-| open-row-polymorphism | collection-toolbox/open-row.lisp | — native-only | intentionally-rejected | concrete-layout diagnostic at macro expansion |
+- `docs/native-support.json` lists native integration contracts for helpers,
+  concrete layouts, proc macros, imports, and diagnostics.
+- `docs/portable-native-support.json` classifies every named test in
+  `tests/language/*.lisp` exactly once.
+
+The integration suite checks every row against its fixture, owning test,
+runner, and table entry. Integration examples do not establish support for a
+different portable program.
+
+## Native integration contracts
+
+| id | source fixture | backend obligation | native expectation |
+| --- | --- | --- | --- |
+| scalars | differential.lisp | supported | concrete scalar layouts |
+| strings-lists | differential.lisp | supported | `String`, `Vec<T>` |
+| list-callbacks | differential.lisp | supported | typed callbacks |
+| closed-objects | differential.lisp | supported | generated closed-row structs |
+| collection-snapshots | differential.lisp | supported | immutable snapshots |
+| homogeneous-dynamic-objects | differential.lisp | supported | key dispatch over one field type |
+| maps | differential.lisp | supported | `IndexMap<String, A>` |
+| list-get-boundaries | differential.lisp | supported | concrete `ok`/`err` result branches |
+| list-slice-boundaries | differential.lisp | supported | valid and out-of-bounds ranges |
+| empty-list-callbacks | differential.lisp | supported | typed empty list after filter/map |
+| object-view-helpers | differential.lisp | supported | `len`, `has`, keys, values, `to-map` |
+| map-view-helpers | differential.lisp | supported | `cat`, `len`, `has`, keys, values |
+| pattern-fallback | differential.lisp | supported | failed nested alternative reaches `_` |
+| functions-closures | differential.lisp | supported | typed concrete calls/closures |
+| variadics | differential.lisp | supported | concrete `Vec<T>` rest values |
+| imports | imports/main.lisp | supported | resolved, Cargo-tracked imports |
+| macros | macro-normalizer/main.lisp | supported | expansion before codegen |
+| result-helpers | differential.lisp | supported | concrete result layouts |
+| option-case | differential.lisp | supported | concrete option enum |
+| enum-case | differential.lisp | supported | generated Rust enum |
+| patterns | differential.lisp | supported | structural native matches |
+| bigint | differential.lisp | supported | `num_bigint::BigInt` |
+| ui-values | unsupported_ui_html.lisp | intentionally-rejected | Jisp diagnostic at macro expansion |
+| heterogeneous-dynamic-objects | collection-toolbox/unsupported.lisp | intentionally-rejected | Jisp diagnostic at macro expansion |
+| open-row-polymorphism | collection-toolbox/open-row.lisp | intentionally-rejected | concrete-layout diagnostic at macro expansion |
 
 ## Rejections and diagnostics
 
@@ -57,22 +66,47 @@ fall back to `jisp_eval::Value`.
   callable ABI.
 - Enums, `option`, and `result` use generated concrete Rust enum layouts.
 
+## Portable corpus
+
+Each portable row has a stable fixture/test ID, a backend obligation, and a
+reason. Rejected rows also name the expected Jisp diagnostic. Unknown IDs,
+duplicate IDs, missing classifications, and incomplete rejection evidence fail
+the contract suite.
+
+| Backend obligation | Current tests | Required evidence |
+| --- | --- | --- |
+| `supported` | 6 | the same canonical assertion returns `true` in the interpreter and compiled Rust |
+| `intentionally-rejected` | 60 | the interpreter passes, and a downstream proc macro reports the specified Jisp error for that program |
+| `interpreter-only` | 5 | the portable runner checks the frontend `test-error` in all four syntaxes |
+
+These counts classify 71 complete fixture/test programs. They do not count
+individual supported helpers. The runner retains every fixture definition,
+removes the test wrappers, and exports the selected assertion as a zero-argument
+`main`. It copies the original Lisp expressions without rewriting their
+operators or specializing their helpers.
+
+The 60 rejected programs include polymorphic definitions. The current native
+backend rejects those modules even if the selected assertion does not call the
+generic helper. This does not mean that each operator in those assertions lacks
+native support. The integration contracts above still prove concrete helper
+behavior. Separate monomorphic portable fixtures can provide broader direct
+semantic coverage without changing the native ABI.
+
 ## Parity policy
 
-Every `supported` row has a differential test: evaluate its fixture with the
-interpreter, invoke its native export, and compare structural output. Every
-`intentionally-rejected` row has a downstream proc-macro compile-fail test.
-The inventory verifies the fixture, named test, stable portable ID (when one
-exists), one-to-one portable mapping, and a concrete runner before the suite
-runs. The runner executes every declared native obligation. A portable ID
-anchors the semantic contract; a native integration fixture may remain distinct
-when it proves proc-macro, concrete ABI, or diagnostic-remapping behavior. New
-native claims require an inventory row and a matching test before this table
-changes.
+`native_portable.rs` reads the complete classification and runs every positive
+canonical program through the interpreter. It compiles supported programs in
+one offline downstream crate and compares their boolean assertion outcomes.
+It compiles rejected programs in a second pass and requires the expected Jisp
+message in a compiler diagnostic for each generated source file. An unrelated
+compiler error cannot satisfy another row.
 
-Portable language fixtures are the long-term semantic source of those rows.
-The inventory links each portable fixture/test identity to at most one native
-obligation: `supported`, `intentionally-rejected`, or `interpreter-only`.
-It must not infer native eligibility from source syntax.
-Native-only fixtures remain valid for generated-Rust ABI, proc-macro, and
-diagnostic-remapping integration coverage.
+The frontend `test-error` cases remain in the portable runner because their
+contract ends before native codegen. Renderer-aware `tests/ui` scenarios remain
+outside this language corpus.
+
+The separate integration runner executes every declared native integration
+obligation. New native claims require the corresponding inventory entry and
+executable evidence. Changes to portable classifications require a reason and
+passing canonical tests. The suite never selects a backend from source syntax
+or silently changes a failed native test to interpreter-only.

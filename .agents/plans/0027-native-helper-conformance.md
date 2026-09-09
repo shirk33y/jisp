@@ -1,7 +1,7 @@
 # Plan: native helper conformance (3-hour slice)
 
-**Status:** proposed. **Timebox:** about 3 hours.  No source syntax, runtime
-ABI, or fallback-to-`Value` change is in scope.
+**Status:** implemented. The scope below is historical. Current contracts live
+in [TESTING.md](../../docs/TESTING.md).
 
 ## Goal
 

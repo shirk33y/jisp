@@ -28,12 +28,13 @@ not dates. The detailed engineering queue remains [TODO.md](TODO.md).
 
 ## Next: harden the complete P2 surface
 
-1. **Conformance depth.** Grow interpreter-versus-native differential,
-   compile-fail, and executable documentation tests around every supported
-   value shape and helper.
-2. **Make the supported native subset legible.** Publish its support matrix,
-   compatibility policy, and intentional rejection boundaries alongside the
-   conformance suite.
+1. **Conformance depth.** The canonical corpus has complete explicit backend
+   classification. Add isolated monomorphic cases so generic fixture helpers
+   do not block direct native coverage of otherwise supported operations.
+2. **Keep the native boundary legible.** Maintain the published support
+   inventories, compatibility policy, and rejection diagnostics as coverage
+   grows. Separate complete-program classifications from helper integration
+   evidence.
 3. **Package, editor, and diagnostic polish.** Keep local/offline registry
    behavior deterministic, improve lock/cache and LSP diagnostics, and defer
    network fetching until the trust and checksum policy is implemented end to

@@ -1,8 +1,7 @@
 # Plan: cross-syntax semantic parity (3–4 hours)
 
-**Status:** proposed. **Estimate:** 3–4 hours.  This is infrastructure work
-across the fixture generator, portable test runner, and checked-in corpus. It
-does not introduce a fifth syntax or change the language contract.
+**Status:** implemented. The scope below is historical. Current contracts live
+in [TESTING.md](../../docs/TESTING.md).
 
 ## Why this is a real timebox
 

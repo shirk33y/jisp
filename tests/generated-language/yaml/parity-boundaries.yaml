@@ -14,7 +14,11 @@
       ],
     ],
   ],
-  [def, swap-pair, [~, [fn, [left, right], [quasiquote, [list, [unquote, right], [unquote, left]]]]]],
+  [
+    def,
+    swap-pair,
+    [~, [fn, [left, right], [quasiquote, [list, [unquote, right], [unquote, left]]]]],
+  ],
   [
     test,
     "nested list and object data remain values",
@@ -23,7 +27,11 @@
       [
         =,
         42,
-        [let, [value, [nested-data]], [+, [., [., value, "record"], "count"], [list.len, [., value, "rows"]]]],
+        [
+          let,
+          [value, [nested-data]],
+          [+, [., [., value, "record"], "count"], [list.len, [., value, "rows"]]],
+        ],
       ],
     ],
   ],
@@ -32,6 +40,15 @@
     "unicode and escaped strings stay data",
     [assert, [=, "quote:\" newline:\n🙂", [str, "quote:\" newline:\n", "🙂"]]],
   ],
-  [test, "quote and unquote normalize before lowering", [assert, [=, [list, 41, 1], [swap-pair, 1, 41]]]],
-  [test-error, "type failures keep a portable category", "no overload of `+`", [+, 1, true]],
+  [
+    test,
+    "quote and unquote normalize before lowering",
+    [assert, [=, [list, 41, 1], [swap-pair, 1, 41]]],
+  ],
+  [
+    test-error,
+    "type failures keep a portable category",
+    "no overload of `+`",
+    [+, 1, true],
+  ],
 ]

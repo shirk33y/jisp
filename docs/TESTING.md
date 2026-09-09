@@ -5,9 +5,9 @@ normalisation, type instantiation, unification, module resolution, portable
 language fixtures, and the native Rust subset. Proc-macro integration fixtures
 compile and execute generated scalar, structural, and imported Rust programs.
 
-Add broader snapshot tests for diagnostics and schema. Native codegen still
-needs systematic compile-fail fixtures and interpreter-vs-native differential
-tests.
+Native codegen has separate integration and canonical portable conformance
+suites. Broader diagnostic snapshots and isolated monomorphic portable cases
+remain useful additions.
 
 CI pins the Rust toolchain, checks formatting and Clippy with warnings denied,
 runs the workspace suite, and runs `jisp-macros` separately so generated Rust
@@ -42,22 +42,25 @@ rejections such as redundant or non-exhaustive `case` patterns.
 
 ### Backend conformance contract
 
-Portable fixtures are the canonical semantic corpus, but they do not all have
-the same backend obligations. The support inventory selects one of three
-outcomes for each stable fixture/test identity in scope of native conformance:
+`docs/portable-native-support.json` classifies every stable fixture/test ID in
+`tests/language/*.lisp` exactly once:
 
-- `supported`: map the portable semantic contract to an interpreter/native
-  differential test that compares observable output structurally;
-- `intentionally-rejected`: map the portable semantic contract to a downstream
-  native-compilation test that asserts the documented Jisp diagnostic;
-- `interpreter-only`: run only the portable frontend/interpreter contract.
+- `supported`: run the canonical assertion through the interpreter and compiled
+  Rust, then compare its boolean outcome.
+- `intentionally-rejected`: require interpreter success and the specified Jisp
+  diagnostic from downstream native compilation of that same program.
+- `interpreter-only`: retain an explicit reason and the portable test contract.
 
-The harness registers individual portable tests with Cargo and checks
-cross-syntax equivalence. `native_contract.rs` verifies that every linked ID
-exists and is linked at most once. Native differential and compile-fail tests
-may retain dedicated integration fixtures for proc-macro, ABI, or diagnostic
-coverage; the inventory makes that relationship explicit. Target selection is
-never guessed from source forms.
+The five current interpreter-only entries are frontend `test-error` cases.
+Their lowering/type contracts run across all four syntaxes. The inventory
+contract rejects missing, duplicate, or unknown IDs and rejection rows without
+an expected diagnostic.
+
+The native runner retains all fixture definitions. A generic helper can make
+the complete module unsupported even when one assertion does not call it.
+The classification describes that complete program, not every individual
+operator. Native integration fixtures separately prove concrete helper and ABI
+behavior. Their inventory is `docs/native-support.json`.
 
 ### Cross-syntax semantic parity
 
@@ -154,18 +157,21 @@ push and pull request.
 
 ## Native conformance
 
-`docs/native-support.json` is the machine-checked native support inventory.
-`crates/jisp-macros/tests/native_contract.rs` checks that every row names an
-existing fixture, owning test, portable-test ID when applicable, backend
-obligation, and row in `docs/NATIVE.md`.
+`native_contract.rs` checks both inventories. The native integration inventory
+names each fixture, owning test, runner, and row in `docs/NATIVE.md`. The portable
+inventory must exactly cover the canonical language test IDs.
 
-The inventory is the bridge from portable language fixtures to native
-conformance. A linked semantic row names a stable portable fixture/test ID and
-one backend obligation plus a concrete conformance runner. The contract test
-validates the link, and `native_conformance.rs` runs every declared runner; it
-does not infer native eligibility from source syntax. Native-only fixtures
-remain appropriate for proc-macro, ABI, and generated-diagnostic integration
-checks.
+`native_conformance.rs` runs every native integration obligation.
+`native_portable.rs` extracts each canonical assertion and its fixture
+definitions, then uses the same source for interpreter and native execution.
+Supported programs compile and run in one temporary offline Cargo crate.
+Rejected programs compile in a separate pass. Every rejection must include its
+own source file and expected Jisp diagnostic.
+
+The native runner compares the portable boolean assertion outcome. The dedicated
+differential tests below also compare concrete scalar and collection outputs.
+The portable runner supplies the cross-syntax semantic gate, so the native
+runner uses canonical Lisp source only.
 
 ## Offline package determinism
 

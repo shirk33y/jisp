@@ -1,8 +1,7 @@
 # Plan: offline package determinism (about 3 hours)
 
-**Status:** proposed. **Estimate:** 2.5–3.5 hours.  This is a resolver and CLI
-hardening slice; it adds no remote registry, package format, or language
-feature.
+**Status:** implemented. The scope below is historical. Current contracts live
+in [TESTING.md](../../docs/TESTING.md).
 
 ## Why this is a real 3-hour slice
 
