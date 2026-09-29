@@ -61,6 +61,9 @@ rationale; they do not enable a language feature by themselves.
   and cross-host safety.
 - [Rust Lisp implementations](research/RUST_LISP_IMPLEMENTATIONS.md): targeted
   comparison of embedding, sandboxing, modules, benchmarks, and diagnostics.
+- [Valen Rust interop review](research/VALEN.md): reusable staging and
+  end-to-end test patterns, plus explicit non-adoption decisions for Valen's
+  compiler-fork interop model.
 
 ## Plans and historical rationale
 
