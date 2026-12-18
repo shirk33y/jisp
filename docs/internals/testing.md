@@ -225,6 +225,12 @@ the build script when they contain executable examples.
 
 The extractor accepts `lisp`, `jisp`, `ws`, `json`, `yaml` and `yml`.
 Use untagged blocks for fragments and intentionally invalid examples.
+
+The [language tour](../guides/language-tour.md) has its own
+[REPL test](../../crates/jisp-cli/src/main_test.rs). Pair each `lisp`
+block with a `text` block showing the exact output without prompts.
+The test evaluates one form per line in a single session. Definitions
+carry over between examples and produce no output.
 See [cross-syntax tests](#cross-syntax-semantic-parity) for parity checks.
 Review signatures in [Standard library](../reference/standard-library.md) against the prelude and add
 tagged examples for non-obvious guarantees.

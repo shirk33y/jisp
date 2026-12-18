@@ -76,6 +76,7 @@ see [Rust embedding](../guides/embed-in-rust.md).
 ## REPL and editor
 
 Start `jisp repl` and enter `(+ 40 2)` at the prompt. It prints `42`.
+Follow the [language tour](../guides/language-tour.md) for a complete session.
 
 `jisp repl [--state <file>]` reads one Lisp form per line. Definitions
 (`def`, `defn`, `component`, `type` and `import`) persist across expressions.

@@ -2,9 +2,10 @@
 
 # Jisp documentation
 
-**New to Jisp?** [Write your first program](getting-started.md). Filter
-HTTP responses, count errors and catch a type mismatch. To try the UI
-without installing Rust, open the [playground](https://shirk33y.github.io/jisp/).
+- [Take the language tour](guides/language-tour.md) — try short expressions in the REPL and compare results.
+- [Write your first program](getting-started.md) — create a package, filter HTTP responses and catch a type error.
+- [Coming from Rust?](guides/jisp-for-rust-users.md) Compare expressions, collections and error handling side by side.
+- [Try the UI playground](https://shirk33y.github.io/jisp/) in your browser without installing Rust.
 
 ## Guides
 

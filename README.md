@@ -6,7 +6,8 @@ Jisp is an experimental Lisp for working with JSON-shaped data. Write a
 transformation, check its types and run it in the interpreter. You can also
 compile a [subset of Jisp](docs/reference/native-rust.md) into a Rust crate.
 
-[Get started](docs/getting-started.md) · [Documentation](docs/README.md) ·
+[Get started](docs/getting-started.md) · [Language tour](docs/guides/language-tour.md) ·
+[Documentation](docs/README.md) ·
 [Examples](examples/README.md) · [UI playground](https://shirk33y.github.io/jisp/)
 
 ## A first example

@@ -88,6 +88,7 @@ If you get another error, see [Troubleshooting](guides/troubleshooting.md).
 
 ## Next steps
 
+- [Take the language tour](guides/language-tour.md) to work through a problem in the REPL.
 - [List operations](reference/standard-library.md#list) include `map`, `fold` and `some`.
 - [Source formats](reference/source-formats.md) shows the same program in Lisp, `ws`, JSON and YAML.
 - [Task pipeline](../examples/task-pipeline/main.lisp) splits a program into two modules.

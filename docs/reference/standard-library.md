@@ -82,27 +82,147 @@ String lengths and slice positions count Unicode scalar values, not bytes.
 
 ## `list`
 
-Lists are immutable. Indexes are zero-based and slice ranges are half-open.
-The lookup and slice functions return `result` values rather than trapping.
+Lists are immutable. Indexes start at zero. The examples below show
+what the [REPL](cli.md#repl-and-editor) prints after each call.
 
-| Function | Signature | Description | Example |
-| --- | --- | --- | --- |
-| `list.is` | `(A) -> bool` | Tests whether a value is a list. | `(list.is (list 1 2))` |
-| `list.len` | `(list<A>) -> int` | Returns the item count. | `(list.len (list "a" "b"))` |
-| `list.get` | `(list<A>, int) -> result<A, str>` | Gets an item, or returns `err` for an invalid index. | `(list.get (list 10 20) 1)` |
-| `list.first` | `(list<A>) -> result<A, str>` | Gets the first item, or `err` for an empty list. | `(list.first (list 10 20))` |
-| `list.last` | `(list<A>) -> result<A, str>` | Gets the last item, or `err` for an empty list. | `(list.last (list 10 20))` |
-| `list.rest` | `(list<A>) -> list<A>` | Returns all items after the first; empty input stays empty. | `(list.rest (list 10 20))` |
-| `list.slice` | `(list<A>, int, int) -> result<list<A>, str>` | Returns a half-open slice, or `err` for invalid bounds. | `(list.slice (list 10 20 30) 1 3)` |
-| `list.map` | `((A) -> B, list<A>) -> list<B>` | Applies a unary function to each item. | `(list.map (fn (x) (+ x 1)) (list 1 2))` |
-| `list.filter` | `((A) -> bool, list<A>) -> list<A>` | Keeps items whose predicate result is true. | `(list.filter (fn (x) (> x 1)) (list 1 2))` |
-| `list.fold` | `((B, A) -> B, B, list<A>) -> B` | Left fold; callback receives accumulator then item. | `(list.fold + 0 (list 1 2 3))` |
-| `list.some` | `((A) -> bool, list<A>) -> bool` | True if any item satisfies the predicate. | `(list.some (fn (x) (= x 2)) (list 1 2))` |
-| `list.every` | `((A) -> bool, list<A>) -> bool` | True if every item satisfies the predicate. | `(list.every (fn (x) (> x 0)) (list 1 2))` |
-| `list.has` | `(list<A>, A) -> bool` | Tests structural membership. | `(list.has (list 1 2) 2)` |
-| `list.cat` | `(... list<A>) -> list<A>` | Concatenates zero or more lists. | `(list.cat (list 1) (list 2 3))` |
-| `list.prepend` | `(A, list<A>) -> list<A>` | Returns a list with an item at the front. | `(list.prepend 1 (list 2 3))` |
-| `list.append` | `(list<A>, A) -> list<A>` | Returns a list with an item at the end. | `(list.append (list 1 2) 3)` |
+- Read items — [len](#listlen) · [get](#listget) · [first](#listfirst) · [last](#listlast)
+- Transform or reduce — [map](#listmap) · [filter](#listfilter) · [fold](#listfold)
+- Test a condition — [is](#listis) · [has](#listhas) · [some](#listsome) · [every](#listevery)
+- Build a list — [rest](#listrest) · [slice](#listslice) · [cat](#listcat) · [prepend](#listprepend) · [append](#listappend)
+
+### `list.len`
+
+`(list<A>) -> int`
+
+Returns the item count.
+
+`(list.len (list "a" "b"))` → `2`
+
+### `list.get`
+
+`(list<A>, int) -> result<A, str>`
+
+Returns `ok` with the item at the given index, or `err` if the index is negative or out of bounds.
+
+`(list.get (list 10 20) 1)` → `[ok, 20]`
+
+[Handle both outcomes with `case`](../guides/language-tour.md#look-up-a-job).
+
+### `list.first`
+
+`(list<A>) -> result<A, str>`
+
+Gets the first item, or `err` for an empty list.
+
+`(list.first (list 10 20))` → `[ok, 10]`
+
+### `list.last`
+
+`(list<A>) -> result<A, str>`
+
+Gets the last item, or `err` for an empty list.
+
+`(list.last (list 10 20))` → `[ok, 20]`
+
+### `list.map`
+
+`((A) -> B, list<A>) -> list<B>`
+
+Returns the results of calling the function on each item in order.
+
+`(list.map (fn (x) (+ x 1)) (list 1 2))` → `[2, 3]`
+
+### `list.filter`
+
+`((A) -> bool, list<A>) -> list<A>`
+
+Keeps items for which the function returns true, preserving their order.
+
+`(list.filter (fn (x) (> x 1)) (list 1 2))` → `[2]`
+
+### `list.fold`
+
+`((B, A) -> B, B, list<A>) -> B`
+
+Takes a function, an initial value and a list. Moving left to right,
+it passes the accumulated value and the next item to the function.
+An empty list returns the initial value.
+
+`(list.fold (fn (a x) (+ a x)) 0 (list 1 2 3))` → `6`
+
+[Try `map` and `fold` together](#transform-and-sum-a-list).
+
+### `list.is`
+
+`(A) -> bool`
+
+Checks whether the value is a list.
+
+`(list.is (list 1 2))` → `true`
+
+### `list.has`
+
+`(list<A>, A) -> bool`
+
+Compares the value with each item using structural equality.
+
+`(list.has (list 1 2) 2)` → `true`
+
+### `list.some`
+
+`((A) -> bool, list<A>) -> bool`
+
+True if any item satisfies the predicate.
+
+`(list.some (fn (x) (= x 2)) (list 1 2))` → `true`
+
+### `list.every`
+
+`((A) -> bool, list<A>) -> bool`
+
+True if every item satisfies the predicate.
+
+`(list.every (fn (x) (> x 0)) (list 1 2))` → `true`
+
+### `list.rest`
+
+`(list<A>) -> list<A>`
+
+Drops the first item. An empty list stays empty.
+
+`(list.rest (list 10 20))` → `[20]`
+
+### `list.slice`
+
+`(list<A>, int, int) -> result<list<A>, str>`
+
+Includes the start index and excludes the end. Invalid bounds return `err`.
+
+`(list.slice (list 10 20 30) 1 3)` → `[ok, [20, 30]]`
+
+### `list.cat`
+
+`(... list<A>) -> list<A>`
+
+Concatenates zero or more lists.
+
+`(list.cat (list 1) (list 2 3))` → `[1, 2, 3]`
+
+### `list.prepend`
+
+`(A, list<A>) -> list<A>`
+
+Returns a list with an item at the front.
+
+`(list.prepend 1 (list 2 3))` → `[1, 2, 3]`
+
+### `list.append`
+
+`(list<A>, A) -> list<A>`
+
+Returns a list with an item at the end.
+
+`(list.append (list 1 2) 3)` → `[1, 2, 3]`
 
 ## `obj`
 
