@@ -23,6 +23,11 @@ interactive runtime without changing its source form.
     (ui.html (todo-list (list "Plan" "Ship")))))
 ```
 
+Try the [static example](../examples/ui_components.lisp) with
+[`jisp run`](CLI.md#run-a-program). For an interactive preview, open the
+[playground](https://shirk33y.github.io/jisp/) and try the
+[counter with tests](../playground/examples/counter-tests.lisp).
+
 ## Components and elements
 
 `(component name (parameters...) root)` defines a private function whose body
@@ -114,12 +119,10 @@ An interactive module declares its three host entry points with:
 (ui.app init update app)
 ```
 
-`init` is an immutable initial value, `update` has the shape
-`(state action) -> state`, and `app` is a component with the shape
-`(state) -> ui.node`. The third argument names that component directly, so no
-extra `(def view app)` alias is needed.
-The declaration does not create a JavaScript store or an effect system: it is
-metadata that lets each host keep the same execution contract.
+`init` is the initial state. `update` takes the state and an action and returns
+the next state or a [`ui.result`](UI_EFFECTS.md#reducer-outcome) with commands
+and subscriptions. `app` is a component of type `(state) -> ui.node`. Name the
+component directly in the declaration.
 
 ```lisp test=ui.update-example mode=check
 (type Action (Increment))
@@ -138,10 +141,12 @@ metadata that lets each host keep the same execution contract.
 (ui.app init update counter)
 ```
 
-The browser playground currently uses this contract. On each event it calls
-the selected Jisp handler with a small JSON-shaped event object, calls
-`update(state, action)`, then evaluates the typed JUIR plan for
-`app(next-state)` through the canonical Jisp evaluator. The initial client-only
+### Browser updates
+
+The playground passes a JSON-shaped event to the selected Jisp handler.
+For an application action it calls `update(state, action)`, then evaluates
+the typed JUIR plan for `app(next-state)` through the Jisp evaluator.
+The initial client-only
 mount receives a versioned static JUIR skeleton plus the current structural
 values for dynamic slots/blocks; the browser creates matching static elements
 directly and never evaluates a Jisp expression. Later events send a batch of
@@ -168,6 +173,8 @@ deterministic test delivery, and the capability contract live in
 [UI_EFFECTS.md](UI_EFFECTS.md).
 A UI component remains a pure function of its supplied state and props.
 
+### Render metrics and reuse
+
 For development diagnostics, `PlaygroundSession.metrics()` reports render
 counts plus the latest JUIR slot, block, keyed-item, and component reuse counts.
 `execution.componentDecisions` additionally names every visited component-call
@@ -187,7 +194,9 @@ Components with module-level or other opaque reads remain deliberately
 re-executable; reuse is an optimization and never changes the structural-tree
 result.
 
-`PlaygroundSession.dispatch_patches(handler, event)` exposes the same update
+### Host APIs and mount plans
+
+`PlaygroundSession.dispatch_patches(handler, event_json)` exposes the same update
 batch for another browser or native host. `snapshot()` returns the complete
 current tree only for initial mount or host recovery; it is not the normal
 event-update path.
@@ -231,6 +240,8 @@ as explicitly. This is a contract/prototyping host, not a GUI backend; a future
 platform adapter owns retained-widget mount/update/dispose operations and maps
 only supported style tokens and capabilities.
 
+### Server rendering and hydration
+
 `render_ssr(source)` and `PlaygroundSession.ssr()` return the versioned
 `jisp-ui-ssr/1` payload: escaped `html`, serializable initial `state`, and the
 same structural `tree` used by the interactive host. The embedding server owns
@@ -263,20 +274,28 @@ The lowerer produces an ordinary structural node with `tag` and, when present,
 `attrs`, `props`, `classes`, `events`, `key`, and `children`. This is an
 implementation contract for renderers, not the recommended source syntax.
 `ui.html` renders the tag, attributes, properties, classes, text, and flattened
-children with HTML escaping. It purposefully ignores `events` and `key`.
+children with HTML escaping. It ignores `events` and `key` and rejects inline
+`on*` attributes. Use the `on` directive for interactive events.
+
+The [playground](../playground/) runs the interpreter through `jisp-wasm`.
+Switching between Lisp, JSON, YAML and `ws` converts the parsed module and
+reloads it through the selected reader. Conversion drops comments because
+the shared syntax tree does not retain them.
 
 ## Portable UI tests
 
-Fixture-only `ui.test` scenarios exercise the declared `ui.app` without a DOM:
+Append this scenario to the [counter above](#update-driven-applications) to
+exercise the declared `ui.app` without a DOM.
 
 ```lisp
 (ui.test "counter updates"
-  (assert (= "<button>0</button>" (ui.test.html)))
+  (assert (= "<button>Count: 0</button>" (ui.test.html)))
   (dispatch Increment)
-  (assert (= 1 (ui.test.state))))
+  (assert (= (obj "count" 1) (ui.test.state))))
 ```
 
-`dispatch` sends a plain Jisp action to `update`. Assertions observe the next
+`dispatch` sends a plain Jisp action to `update`. Compare an expected value
+with exactly one accessor in each equality assertion. Accessors expose the next
 state, static HTML, renderer-neutral `ui.test.tree`, or the commands and
 subscriptions declared by the most recent dispatch through
 `ui.test.commands` and `ui.test.subscriptions`. Resource assertions do not
@@ -287,19 +306,3 @@ observation also verifies that the reference component value and JUIR agree.
 These forms are removed before an app is rendered, and the same runner is
 available from the playground's **Run tests** button. See
 [TESTING.md](TESTING.md) for fixture locations and cross-syntax generation.
-
-This is a declarative UI language with a deliberately small interactive host
-contract, not yet a React-equivalent runtime. Effect/lifecycle semantics,
-subscriptions, async commands, native widget registries, and Tailwind-style
-token validation remain future runtime work. The static `ui.html` renderer
-still preserves neither event handlers nor keys; it rejects inline `on*`
-attributes, so portable events must use the `on` directive.
-
-The GitHub Pages playground runs this same interpreter through the
-`jisp-wasm` WebAssembly entry point. JavaScript consumes a JUIR static mount
-skeleton plus renderer-neutral dynamic values in an isolated preview and
-forwards browser events; it does not parse or evaluate a second UI language,
-and it does not implement the update function. Its Lisp, JSON, YAML, and
-indentation-based WS selector converts the parsed module before reloading it
-through the selected reader. Comments are not part of the shared syntax tree,
-so conversion intentionally drops them.

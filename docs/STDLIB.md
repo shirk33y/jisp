@@ -1,15 +1,8 @@
 # Standard library
 
-This is the complete public prelude installed by the type checker and
-interpreter. There are no imports for these names: call them directly. The
-interpreter implements every function below. Native Rust emission supports only
-the narrower subset described in the [README](../README.md), and rejects the
-rest instead of falling back to a universal dynamic value.
-
-Native bigint values are emitted as `num_bigint::BigInt`. A crate using
-`jisp_macros::lisp_file!` with bigint code must declare a compatible direct
-`num-bigint = "0.4"` dependency so the generated Rust can name that concrete
-type.
+The type checker and interpreter provide the functions below without imports.
+For Rust code generation, check the [native support matrix](NATIVE.md) and
+the [generated-code dependencies](RUST_EMBEDDING.md) for maps and bigints.
 
 `A`, `B`, `E`, and `F` denote inferred type variables. `N` means one matching
 numeric type: `int`, `bigint`, or `float`. `(... A)` means zero or more

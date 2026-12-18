@@ -38,8 +38,8 @@ and explicit generated dependencies compatible when upgrading.
 
 ## Lockfiles and release notes
 
-Local/package resolution remains lockfile-and-cache only; no command silently
-fetches from a remote registry. Changes to lockfile meaning, macro dependency
+[Local paths](PACKAGES.md#local-imports) resolve from disk. Registry imports
+require a locked, verified cache entry. Changes to lockfile meaning, macro dependency
 tracking, source syntax normalization, native layouts, or diagnostics require a
 release note. Release notes name affected source forms, macro paths, dependency
 versions, and migration steps.

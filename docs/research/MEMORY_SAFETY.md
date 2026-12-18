@@ -36,16 +36,16 @@ substitute for a dependency audit or a compiler proof.
 
 The supported native pipeline has two explicit gates:
 
-1. [`generate_rust_module`](../../crates/jisp/src/lib.rs#L547-L556) resolves
+1. [`generate_rust_module`](https://github.com/shirk33y/jisp/blob/08dbe39bc63682edae8f4a7bb9383be278ac633a/crates/jisp/src/lib.rs#L547-L556) resolves
    imports and infers a `TypedModule` before invoking native code generation.
-2. [`generate_detailed`](../../crates/jisp-codegen-rust/src/lib.rs#L54-L58)
+2. [`generate_detailed`](https://github.com/shirk33y/jisp/blob/08dbe39bc63682edae8f4a7bb9383be278ac633a/crates/jisp-codegen-rust/src/lib.rs#L54-L58)
    classifies the module's native layout and returns a `CodegenError` before
    emission when a representation is unsupported.
 
 The classifier and emitter reject unsupported shapes rather than smuggling
 them through a universal, type-erased runtime value. Regression tests cover
 that no-fallback boundary, including
-[`rejects_unsupported_native_shapes_without_value_fallback`](../../crates/jisp-codegen-rust/src/emit_test.rs#L1009-L1019)
+[`rejects_unsupported_native_shapes_without_value_fallback`](https://github.com/shirk33y/jisp/blob/08dbe39bc63682edae8f4a7bb9383be278ac633a/crates/jisp-codegen-rust/src/emit_test.rs#L1009-L1019)
 and layout rejection for open object rows.
 
 FFI is not currently part of the Jisp surface or implementation contract. It
