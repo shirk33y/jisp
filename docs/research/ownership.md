@@ -1,3 +1,5 @@
+[Jisp](../../README.md) / [Documentation](../README.md) / [Research](README.md)
+
 # The Ownership Quest: reusable memory optimization for Jisp
 
 Research snapshot: 2026-11-26. Status: exploratory, not an accepted language
@@ -42,7 +44,7 @@ than falling back to a dynamic Value ABI.
   that it strongly captures can create an ownership cycle; this is a
   static inspection finding, not a measured leak.
 
-See [MEMORY_SAFETY.md](MEMORY_SAFETY.md) for the existing safety contract.
+See [Memory safety](memory-safety.md) for the existing safety contract.
 Safety and performance are distinct: emitting safe Rust does not establish
 zero-copy behavior, and reference counting does not automatically exclude
 memory leaks. The interpreter remains the semantic reference; do not expose

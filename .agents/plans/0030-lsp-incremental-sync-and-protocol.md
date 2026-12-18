@@ -104,7 +104,7 @@ lifecycle integration.
 
 1. Add only the documentation necessary to state incremental sync, in-memory
    document lifetime, UTF-16 positions, and stale-edit behavior.
-2. Update `docs/TESTING.md` or `docs/DIAGNOSTICS.md` with the protocol-level
+2. Update `docs/internals/testing.md` or `docs/internals/diagnostics.md` with the protocol-level
    coverage boundary so future changes do not downgrade it to helper tests.
 3. If refactoring reveals a frontend diagnostic range defect, repair it at the
    shared source/diagnostic seam and add the smallest regression. Do not turn

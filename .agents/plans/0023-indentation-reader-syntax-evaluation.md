@@ -1,7 +1,7 @@
 # Indentation reader syntax evaluation
 
 **Status:** Historical design rationale. The `ws` reader is implemented; the
-current source contract belongs in [`docs/SPEC.md`](../../docs/SPEC.md).
+current source contract belongs in [`docs/reference/source-formats.md`](../../docs/reference/source-formats.md).
 
 ## Context
 

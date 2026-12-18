@@ -38,7 +38,7 @@ state binding, not a general distributed database or shared evaluator.
 
 ## Required design before code
 
-Write `docs/research/COLLAB_CRDT.md` that fixes:
+Write `docs/research/collab-crdt.md` that fixes:
 
 1. `Replicable<T>` derivation and exact type mapping, including bigints,
    variants, results, bytes, float edge cases, canonical encoding, and schema

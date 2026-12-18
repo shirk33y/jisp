@@ -1,7 +1,7 @@
 # Plan: offline package determinism (about 3 hours)
 
 **Status:** implemented. The scope below is historical. Current contracts live
-in [TESTING.md](../../docs/TESTING.md).
+in [Testing](../../docs/internals/testing.md).
 
 ## Why this is a real 3-hour slice
 
@@ -15,7 +15,7 @@ must preserve the no-network invariant.
 
 Make a package locked from a local registry deterministic, offline, and
 tamper-evident from `jisp lock` through `jisp run`/facade resolution.  Record
-every verified boundary in tests and keep `docs/PACKAGES.md` exact.
+every verified boundary in tests and keep `docs/reference/packages.md` exact.
 
 ## Timeboxed work
 
@@ -72,7 +72,7 @@ bug in a CLI-only test.
 
 ### 2:50–3:10 — docs, full gate, handoff
 
-Update `docs/PACKAGES.md` and `docs/TESTING.md` only for verified behaviours.
+Update `docs/reference/packages.md` and `docs/internals/testing.md` only for verified behaviours.
 Run:
 
 ```text

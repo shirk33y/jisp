@@ -530,9 +530,9 @@ S-expression UI syntax rather than ship an ambiguous template language.
 - [Babel JSX transform documentation](https://babel.dev/docs/babel-plugin-transform-react-jsx)
   — fragment, namespace, and spread/runtime policy surface deliberately omitted
   from the first Jisp Markup release.
-- [Jisp declarative UI contract](../../docs/UI.md) — current host elements,
+- [Jisp declarative UI contract](../../docs/guides/build-a-ui.md) — current host elements,
   directives, child semantics, renderer boundary, and comment behavior.
-- [Jisp source syntax and parser contract](../../docs/SPEC.md) — one
+- [Jisp source syntax and parser contract](../../docs/reference/language.md) — one
   source-aware AST across syntax readers.
 - [Jisp compiled portable UI runtime plan](0019-compiled-portable-ui-runtime.md)
   — JUIR boundary, source-map requirement, no-VDOM decision, and cross-reader

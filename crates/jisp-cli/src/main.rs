@@ -1928,4 +1928,6 @@ mod tests {
 #[cfg(test)]
 mod lsp_test;
 #[cfg(test)]
+mod main_test;
+#[cfg(test)]
 mod package_test;

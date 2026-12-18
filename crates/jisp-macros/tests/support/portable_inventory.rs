@@ -28,7 +28,7 @@ pub struct PortableCase {
 
 pub fn inventory() -> Vec<PortableRow> {
     serde_json::from_str(include_str!(
-        "../../../../docs/portable-native-support.json"
+        "../../../../docs/internals/portable-native-support.json"
     ))
     .expect("portable native inventory must be valid JSON")
 }

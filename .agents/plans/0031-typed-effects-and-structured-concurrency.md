@@ -30,7 +30,7 @@ ownership, tie-breaking, or error delivery.
 This plan extends rather than replaces the M4 work in
 [`0019-compiled-portable-ui-runtime.md`](0019-compiled-portable-ui-runtime.md)
 and the contract in
-[`../../docs/UI_EFFECTS.md`](../../docs/UI_EFFECTS.md):
+[UI effects](../../docs/reference/ui-effects.md):
 
 - reducers declare `ui.command` and `ui.subscription` values instead of
   performing work;
@@ -43,7 +43,7 @@ and the contract in
   behavior; and
 - capability leaves use versioned names and JSON-shaped request/result schemas.
 
-[`../../docs/research/IO_STORAGE.md`](../../docs/research/IO_STORAGE.md) already
+[I/O and storage](../../docs/research/io-storage.md) already
 proposes `io.task`, `io.map`, `io.and-then`, and `io.all`, but does not yet
 specify an executable scheduler, task tree, deterministic race behavior, effect
 inference, or integration with the existing UI resource runtime.
@@ -350,7 +350,7 @@ Use a virtual monotonic clock; tests must never sleep in wall-clock time.
 ### M0 — freeze semantics and repair documentation
 
 - Add the task/effect terminology to architecture and stability docs.
-- Reconcile `UI_EFFECTS.md` claims with actual `replace`-only descriptors.
+- Reconcile `docs/reference/ui-effects.md` claims with actual `replace`-only descriptors.
 - Specify scheduler turns, cancellation, failure, tie-breaking, and atomic
   commit behavior.
 - Add failing portable fixtures for the desired task surface before providers.
