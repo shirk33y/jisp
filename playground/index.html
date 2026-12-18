@@ -5,6 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0f172a" />
     <title>Jisp UI playground</title>
+    <!-- Resolve CodeMirror extensions against the same state, view and language modules. -->
+    <script type="importmap">
+      {
+        "imports": {
+          "@codemirror/view": "https://esm.sh/@codemirror/view@6.43.6?external=@codemirror/state",
+          "@codemirror/state": "https://esm.sh/@codemirror/state@6.7.1",
+          "@codemirror/language": "https://esm.sh/@codemirror/language@6.12.4?external=@codemirror/state,@codemirror/view",
+          "@codemirror/commands": "https://esm.sh/@codemirror/commands@6.10.4?external=@codemirror/state,@codemirror/view,@codemirror/language",
+          "@codemirror/legacy-modes/mode/clojure": "https://esm.sh/@codemirror/legacy-modes@6.5.0/mode/clojure?external=@codemirror/language",
+          "@codemirror/lang-json": "https://esm.sh/@codemirror/lang-json@6.0.2?external=@codemirror/state,@codemirror/view,@codemirror/language",
+          "@codemirror/lang-yaml": "https://esm.sh/@codemirror/lang-yaml@6.1.2?external=@codemirror/state,@codemirror/view,@codemirror/language",
+          "@codemirror/theme-one-dark": "https://esm.sh/@codemirror/theme-one-dark@6.1.2?external=@codemirror/state,@codemirror/view,@codemirror/language"
+        }
+      }
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
   </head>
   <body class="bg-slate-950 text-slate-100 antialiased">
@@ -22,7 +37,15 @@
       document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: stylesheet }));
       const app = new URL("./app.js", import.meta.url);
       app.searchParams.set("v", build);
-      await import(app.href);
+      try {
+        await import(app.href);
+      } catch (reason) {
+        const message = document.createElement("pre");
+        message.id = "error";
+        message.textContent = `Playground failed to start: ${reason}`;
+        document.getElementById("app").replaceChildren(message);
+        throw reason;
+      }
     </script>
   </body>
 </html>

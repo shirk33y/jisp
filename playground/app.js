@@ -1,11 +1,11 @@
-import { Decoration, EditorView, keymap, ViewPlugin } from "https://esm.sh/@codemirror/view@6.43.6";
-import { Compartment, EditorState, RangeSetBuilder } from "https://esm.sh/@codemirror/state@6.7.1";
-import { StreamLanguage, syntaxTree } from "https://esm.sh/@codemirror/language@6.12.4";
-import { defaultKeymap, history, historyKeymap, indentWithTab } from "https://esm.sh/@codemirror/commands@6.10.4";
-import { clojure } from "https://esm.sh/@codemirror/legacy-modes@6.5.0/mode/clojure";
-import { json } from "https://esm.sh/@codemirror/lang-json@6.0.2";
-import { yaml } from "https://esm.sh/@codemirror/lang-yaml@6.1.2";
-import { oneDark } from "https://esm.sh/@codemirror/theme-one-dark@6.1.2";
+import { Decoration, EditorView, keymap, ViewPlugin } from "@codemirror/view";
+import { Compartment, EditorState, RangeSetBuilder } from "@codemirror/state";
+import { StreamLanguage, syntaxTree } from "@codemirror/language";
+import { defaultKeymap, history, historyKeymap, indentWithTab } from "@codemirror/commands";
+import { clojure } from "@codemirror/legacy-modes/mode/clojure";
+import { json } from "@codemirror/lang-json";
+import { yaml } from "@codemirror/lang-yaml";
+import { oneDark } from "@codemirror/theme-one-dark";
 
 const assetVersion = new URL(import.meta.url).searchParams.get("v") || "dev";
 const mountPlanProtocol = "jisp-ui-mount-plan/1";
