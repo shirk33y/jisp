@@ -31,6 +31,18 @@ PY
 session="jisp-playground-regression-$$"
 server_log=$(mktemp)
 
+report_failure() {
+  echo "Playground regression failed at line $1" >&2
+  agent-browser --session "$session" eval '({
+    status: document.querySelector("#status")?.textContent,
+    error: document.querySelector("#error")?.textContent
+  })' >&2 || true
+  agent-browser --session "$session" errors >&2 || true
+  agent-browser --session "$session" console >&2 || true
+  tail -n 20 "$server_log" >&2
+}
+trap 'report_failure "$LINENO"' ERR
+
 cleanup() {
   agent-browser --session "$session" close >/dev/null 2>&1 || true
   if [[ -n "${server_pid:-}" ]]; then
