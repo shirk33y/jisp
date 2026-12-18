@@ -1,7 +1,8 @@
 # Packages and registry policy
 
-Jisp packages are deliberately minimal today. A package directory contains a
-`jisp.toml` manifest, an entry source file, and optional local dependencies.
+Create a package with [`jisp init`](CLI.md#run-a-program). The generated
+`jisp.toml` names the entry file. Add a `[dependencies]` section to use
+other modules outside the package.
 
 ```toml
 [package]
@@ -13,53 +14,56 @@ entry = "main.lisp"
 math = { path = "../math" }
 ```
 
-`jisp run` without an explicit path reads `[package].entry` from the local
-manifest. `jisp lock` resolves that entry, all transitive local path imports,
-and any already-locked registry cache entries used by the import graph, then
-writes the deterministic `jisp.lock` used by the current offline workflow.
+Run `jisp run` from the package directory. The CLI reads `[package].entry`
+even when an explicit source path overrides it. `jisp lock` resolves the
+entry and writes the source paths and registry entries used by its import
+graph to `jisp.lock`.
 
 ## Manifest schema
 
-Supported now:
-
 - `[package].name`: package name for humans and future registry identity.
-- `[package].version`: package version string. It is written by `jisp init` but
-  not yet used for local path resolution.
+- `[package].version`: package version string. `jisp init` writes this value.
+  Local path resolution ignores it.
 - `[package].entry`: source file to run or lock when no explicit file is given.
 - `[dependencies].name = "../path"`: shorthand local path dependency.
 - `[dependencies].name = { path = "../path" }`: explicit local path dependency.
 
-Supported through an existing offline lock/cache entry, or through a local
-file registry that `jisp lock` can copy into the project cache:
+## Local imports
+
+For `(import math "math")` the resolver first checks the importing file's
+directory for `math`, then tries `.lisp`, `.jisp`, `.ws`, `.json`, `.yaml` and
+`.yml` in order. If no local module matches a single name, it looks for a
+dependency in `jisp.toml` in that directory and its ancestors. Dependency
+paths are relative to the manifest. Use [`jisp check --deps`](CLI.md#check-and-format)
+to see the resolved paths.
+
+## Offline registry
+
+To use a local registry instead of the path dependency above, replace its
+`[dependencies]` section with the following and supply the actual SHA-256
+digest of the source file.
 
 ```toml
 [dependencies]
-math = {
-  registry = "../registry",
-  package = "math",
-  version = "1.2.3",
-  checksum = "sha256:<hex-encoded digest>"
-}
+math = { registry = "../registry", package = "math", version = "1.2.3", checksum = "sha256:<hex-encoded digest>" }
 ```
 
-The parser recognizes `version`-based registry dependency specs, but resolution
-does not fetch from the network. A registry dependency resolves only when
-`jisp.lock` contains a matching `[registry.<name>]` entry with a local cached
-source path and a SHA-256 checksum, or when `jisp lock` can populate that cache
-from a local file index:
+`jisp lock` can populate the cache from a local index or reuse a matching
+lock entry. For the example above, the registry portion of `jisp.lock` looks
+like this.
 
 ```toml
 version = 1
 
 [registry.math]
-registry = "jisp"
+registry = "../registry"
 package = "math"
 version = "1.2.3"
-source = "cache/math.lisp"
+source = ".jisp/cache/math-1.2.3.lisp"
 checksum = "sha256:<hex-encoded digest>"
 ```
 
-The resolver requires lockfile `version` to match the manifest requirement,
+The resolver matches `[registry.math].version` against the manifest requirement,
 reads `source`, verifies `checksum`, and then treats the cached file as the
 imported module. Missing lock entries, version mismatches, and checksum
 mismatches are hard errors. `registry` and `package` are recorded for
@@ -91,35 +95,18 @@ The copied cache file is recorded in `jisp.lock` as a deterministic
 `.jisp/cache/<package>-<version>.<ext>` name. Unsafe package/version spelling
 is normalized and receives a short stable digest suffix, so distinct registry
 coordinates cannot collide in the cache.
-Both the manifest checksum and index checksum must match the copied source
-bytes.
 
-## Source and index decision
-
-The registry model is source-first:
-
-1. A registry index maps `(registry, package, version)` to immutable source
-   metadata. Local file indexes are supported now; remote indexes are deferred.
-2. The lockfile records the selected version, source URL or index object ID,
-   cached source path, and checksum.
-3. Builds and tests consume only the lockfile plus a local cache.
-
-The index is metadata, not executable code. The source archive is the authority
-for package contents, and the checksum is the authority for cache integrity.
+The index maps a package and version to a source file relative to the registry
+root. A checksum must appear in the index or manifest. If both specify one,
+they must agree and match the source bytes.
 
 ## Checksum policy
 
-Registry dependencies must be content-addressed before they can be accepted by
-the resolver:
+Every locked registry entry records a SHA-256 checksum. The resolver verifies
+the cached bytes on use. A mismatch fails resolution. Local path imports
+can resolve directly from disk without a registry lock.
 
-- every locked registry package records a SHA-256 checksum;
-- cache hits must verify the checksum before use;
-- checksum mismatch is a hard error;
-- no network fallback is allowed during ordinary `check`, `run`, `emit-rust`,
-  `native-check`, or proc-macro expansion.
-
-The local cache-hit, lockfile preservation, and local file-index cache
-population paths above exist now. `http://` and `https://` registry URLs are
-rejected by `jisp lock` with an explicit unsupported-remote-registry error.
-Remote registry index lookup and archive download remain deferred until the
-network, checksum, and trust policy is implemented end to end.
+`jisp lock` rejects HTTP and HTTPS registry lookups when it needs a new
+entry. The CLI and proc macros never download registry sources. See the
+[offline tests](TESTING.md#offline-package-determinism) and
+[roadmap](../ROADMAP.md#intentionally-deferred) for the current boundary.

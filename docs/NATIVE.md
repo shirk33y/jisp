@@ -4,11 +4,12 @@
 parser, expander, lowerer, type checker, and `jisp-codegen-rust`. It is a
 concrete-layout subset, not a second interpreter and not a `Value` ABI.
 
-Two inventories describe different test obligations:
+See [Rust embedding](RUST_EMBEDDING.md) for macro usage and
+[testing](TESTING.md#native-conformance) for the two inventories.
 
-- `docs/native-support.json` lists native integration contracts for helpers,
+- [`native-support.json`](native-support.json) lists integration tests for helpers,
   concrete layouts, proc macros, imports, and diagnostics.
-- `docs/portable-native-support.json` classifies every named test in
+- [`portable-native-support.json`](portable-native-support.json) classifies every named test in
   `tests/language/*.lisp` exactly once.
 
 The integration suite checks every row against its fixture, owning test,

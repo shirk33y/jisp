@@ -66,30 +66,15 @@ view boundary.
 
 ## Command identity
 
-Every command has a stable program-provided `id`, lifecycle `owner`, versioned
-`capability`, JSON-shaped schema-validated `request`, `on-ok`/`on-error` action
-data, and explicit timeout/retry/replacement policy. The model normally creates
-ids with a request counter; the host never supplies hidden randomness.
+The application chooses a stable `id` for each command or subscription.
+The runtime adds its `owner`. The combination `(kind, owner, id)` identifies
+the resource. Two components can both use `"save"`, and a single owner can
+use the same id for a command and a subscription.
 
-An `id` is unique within `(kind, owner)`: a command and a subscription may use
-the same text id because their lifecycle kinds are separate.
-
-```json
-{
-  "protocol": "jisp-ui-effects/1",
-  "kind": "command",
-  "id": "save:42",
-  "owner": { "kind": "app" },
-  "capability": "storage.write",
-  "request": { "key": "draft:42", "value": { "title": "Plan" } },
-  "on-ok": { "tag": "Saved", "fields": [42] },
-  "on-error": { "tag": "SaveFailed", "fields": [42] },
-  "policy": { "timeout-ms": 5000, "replace": true }
-}
-```
-
-No command contains a closure, DOM object, or raw host handle. A capability owns
-its input, result, error, limits, and permission schema.
+The [constructor](#reducer-outcome) specifies the capability name and version,
+request, replacement flag and completion templates. The host validates the
+request and controls permissions. See the [app](../playground/examples/effects.lisp)
+and [local component](../playground/examples/local-effects.lisp) examples.
 
 ## Reconciliation and cancellation
 
@@ -115,8 +100,8 @@ OwnerPath = app | app / Component(template-id, key) / ...
 ```
 
 The entire ancestry is part of the key, so two `todo-row` instances with key
-`"42"` below different parent components cannot collide. Unkeyed dynamic lists
-cannot own local state, commands, or subscriptions. A keyed `for` retains an
+`"42"` below different parent components cannot collide. Unkeyed dynamic rows
+lose their local state when the collection changes. A keyed `for` retains an
 instance on moves, disposes its resources once on removal, and replaces it when
 component type changes. This avoids hook-order semantics.
 
@@ -181,9 +166,7 @@ This keeps effect declarations out of `view` while allowing two sibling rows to
 use the same resource id without collision.
 
 `desired_resources` includes an opaque `owner` for every app or local resource.
-An embedding host must return local completions with
-`deliverOwnedEffect(kind, owner, id, generation, completion)`; the existing
-`deliverEffect` API remains the app-owner shorthand. A current completion
+Use [`deliverOwnedEffect`](#wasm-host-api) for local completions. A current completion
 materializes its declared action and runs the ordinary application `update`.
 If the local scope unmounts, its resources are reconciled away and a late
 completion is ignored. Local completion actions do not mutate local state
@@ -222,9 +205,31 @@ owner disposal, subscription removal, cross-kind atomic validation, and
 unsupported capability. Portable `ui.test` scenarios configure a fixture host
 with `(supports "name" version)`, then use `(deliver command|subscription id
 result)` or `(deliver-error command|subscription id code message)` to feed a
-completion action through the ordinary reducer. Timeout and real host
-cancellation remain capability-provider behavior to add to browser/native
-hosts.
+completion action through the ordinary reducer. Each capability provider
+handles timeouts and cancellation for its own operations.
+
+## Wasm host API
+
+The [playground host](../playground/app.js) uses the following sequence with
+[`PlaygroundSession`](../crates/jisp-wasm/src/lib.rs).
+
+1. Load a `ui.app` program. Call
+   `session.configure_effect_host(JSON.stringify(capabilities))` once.
+   Each capability has a `name` and positive integer `version`. The runtime
+   rejects a second configuration to preserve active generations.
+2. Parse `session.desired_resources()` as JSON. The `jisp-ui-resources/1`
+   envelope contains `commands` and `subscriptions`. Each active descriptor
+   includes an opaque `owner` and a `generation`.
+3. Start or cancel work as declarations change. Return completions for the
+   current generation with `session.deliverOwnedEffect(kind, JSON.stringify(owner), id, BigInt(generation), JSON.stringify(completion))`.
+   For app-owned work, `deliverEffect` omits the owner argument.
+4. Parse the returned tree and read the desired resources again. A stale
+   delivery fails at the Wasm boundary without calling the reducer.
+
+A completion is either `{"ok": value}` or an error such as
+`{"error": {"code": "permission-denied", "message": "Access denied"}}`.
+The Wasm session reconciles declarations. The embedding host performs I/O,
+while `run_tests` uses deterministic simulation.
 
 ## Playground browser provider
 
@@ -240,7 +245,7 @@ permission model for arbitrary browser APIs:
 Unknown fields, a wrong kind, a wrong version, or an invalid request complete
 with a stable JSON-shaped error. A `localStorage` exception becomes
 `host-failure`. Removing or replacing a timer clears its interval. The host
-keys active work by `(kind, id)` and only delivers a completion when the Wasm
+keys active work by `(kind, owner, id)` and only delivers a completion when the Wasm
 runtime still reports the same opaque generation; this is defense in depth on
 top of the runtime's own stale-delivery check.
 
@@ -291,24 +296,4 @@ single checked-in ABI contract.
 - Optional AOT lowering of stable JUIR templates into host-language UI code.
   WIT describes this coarse capability boundary, never DOM patch operations.
 
-The browser Wasm session exposes the most recent declarations through
-`desired_resources`; it does not execute them. An embedding host may opt in to
-the generation-safe Wasm boundary by calling
-`configure_effect_host([{name, version}])`. Once configured, each active
-resource in `jisp-ui-resources/1` includes opaque `owner` and `generation`
-fields; return it to `deliverOwnedEffect(kind, owner, id, generation,
-completion)` (or the app-owner shorthand `deliverEffect(kind, id, generation,
-completion)`), where `completion` is
-either `{"ok": value}` or
-`{"error": {"code": "permission-denied", "message": "..."}}`. Wasm
-checks that the resource is still current, expands the source-declared action
-template, runs `update`, and atomically reconciles the next declarations.
-Duplicate configuration is rejected so active generations cannot be reset.
-
-The Wasm boundary itself performs no I/O. The playground attaches the limited
-`storage.write@1` and `timer.tick@1` provider described above; its
-fixture-only `run_tests` entry point still executes the deterministic `ui.test`
-simulation rather than real browser I/O. Any other command host must validate
-its capability schemas and implement cancellation against the same lifecycle
-rules. UI components remain effect-free. See also [UI.md](UI.md) and
-[FFI_FUTURE.md](FFI_FUTURE.md).
+See also [UI components](UI.md) and [deferred FFI design](FFI_FUTURE.md).

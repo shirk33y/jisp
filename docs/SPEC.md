@@ -1,4 +1,4 @@
-# Jisp language specification — foundation snapshot
+# Jisp language specification
 
 ## Goals
 
@@ -14,7 +14,9 @@ The compiled language has no universal dynamic `Value` representation.
 - `.lisp`/`.jisp`: conventional S-expression syntax.
 - `.ws`: indentation-based syntax equivalent to Lisp forms.
 
-All readers produce the same source-aware AST.
+All readers produce the same source-aware AST. Compare the
+[same program in all four formats](../README.md#one-program-in-four-formats).
+For built-in functions and signatures, see the [standard library](STDLIB.md).
 
 ## Indentation-based `ws`
 
@@ -37,7 +39,8 @@ tokens, or after another token such as `(a b ... rest)`, it remains an ordinary
 Jisp symbol suitable for rest parameters and patterns. Explicit `(...)` islands
 must close on the same physical line.
 
-Simple function bodies are direct indentation:
+Use parentheses to call a function with no arguments. A line containing
+only `answer` would return the function itself.
 
 ```ws
 def answer
@@ -46,7 +49,7 @@ def answer
 
 export main
   fn ()
-    answer
+    (answer)
 ```
 
 Nested call trees use child lines:
@@ -262,7 +265,10 @@ the present language contract.
 
 ## Definitions and modules
 
-```yaml
+The following lines show individual form shapes in YAML notation. Wrap
+multiple forms in a single flow sequence and separate them with commas.
+
+```text
 [def, private-name, value]
 [defn, private-function, [parameter], body]
 [export, public-name, value]
@@ -271,9 +277,10 @@ the present language contract.
 [import, xs, "some/long/module"]
 ```
 
-A directory is intended to be one module. Files in that directory share a
-namespace and may use any supported syntax. Imported modules are accessed with
-qualified symbols such as `list.map`.
+A directory module shares one namespace across its source files. Imports
+use qualified names such as `tasks.weighted-total` in the
+[task pipeline](../examples/task-pipeline/main.lisp). See
+[package resolution](PACKAGES.md#local-imports) for lookup order.
 
 Definition names, type names, constructors, and import aliases must each be
 unique within a module. Constructors share the value namespace with
@@ -310,9 +317,9 @@ not part of the language. The intended system includes parametric polymorphism,
 closed algebraic data types, structural object rows, and monomorphisation.
 
 ```yaml
-[type, result,
-  [ok, value]
-  [err, error]]
+[type, response,
+  [ok, int],
+  [err, str]]
 ```
 
 Constructors and patterns use the same shape.
@@ -342,25 +349,11 @@ collection where practical. `obj` is created with alternating key/value
 arguments. Repeated statically known object keys, including keys in object case
 patterns, are rejected. Raw `{}` syntax is reserved and currently rejected.
 
-UI source uses explicit component and host-element forms such as
-`(component row (title) (li (class "rounded") (text title)))`, not an `el`
-escape hatch or attribute-name heuristics. The canonical set of host names and
-the directive grammar are defined in [UI.md](UI.md). Lowering creates a
-renderer-neutral structural node with `tag`, optional `attrs`, `props`,
-`classes`, `events`, `key`, and `children`; text becomes `{tag: "text", value:
-"..."}`. The prototype `ui.html` builtin renders escaped static HTML and
-intentionally ignores events and keys. An interactive host can instead use
-`(ui.app init update app)` and `(on event (emit action))`: it invokes the
-handler with an event value, updates `(state, action)` to next state, and asks
-`app` for a fresh node tree. A reducer may instead return
-`(ui.result next-state commands subscriptions)` to declare portable resource
-data. Lists are built with
-`(ui.command id capability version request replace on-ok on-error)` and
-`(ui.subscription id capability version request replace on-ok on-error)`; these nominal
-values keep resource kinds and the versioned descriptor schema explicit.
-Declarations are not effect execution and views must still return only a UI
-node. Reconciliation, capability execution, subscriptions, and native widget
-contracts remain deferred. See [UI.md](UI.md) and [UI_EFFECTS.md](UI_EFFECTS.md).
+[UI components](UI.md) describe structural nodes. `ui.html` produces escaped
+static HTML. Interactive applications use [`ui.app`](UI.md#update-driven-applications)
+and pure views. A reducer may return the next state or a `ui.result` that
+also declares commands and subscriptions. The [host](UI_EFFECTS.md) reconciles
+those declarations and delivers results to the application.
 
 `[., object, key]` is field/map lookup only. Jisp has no method syntax or
 implicit receiver. A function stored in a field is called normally.

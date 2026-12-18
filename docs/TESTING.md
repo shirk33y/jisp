@@ -1,17 +1,24 @@
 # Testing strategy
 
-Existing tests cover sources, parsers, lowering/evaluation, cross-syntax
-normalisation, type instantiation, unification, module resolution, portable
-language fixtures, and the native Rust subset. Proc-macro integration fixtures
-compile and execute generated scalar, structural, and imported Rust programs.
+## Local checks
 
-Native codegen has separate integration and canonical portable conformance
-suites. Broader diagnostic snapshots and isolated monomorphic portable cases
-remain useful additions.
+Run the Rust checks from the workspace root with `rustfmt` and `clippy`
+installed. The [CI workflow](../.github/workflows/ci.yml) pins the toolchain.
 
-CI pins the Rust toolchain, checks formatting and Clippy with warnings denied,
-runs the workspace suite, and runs `jisp-macros` separately so generated Rust
-is compiled by the test harness.
+```sh
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace --exclude jisp-macros --quiet
+cargo test -p jisp-macros --quiet
+```
+
+The workspace suite includes [documentation examples](#documentation-examples).
+The separate macro suite compiles generated Rust in downstream fixtures.
+To include CI's C syntax check, set `JISP_VERIFY_C_BINDING=1` on the workspace
+test command with a C compiler available (`CC` defaults to `cc`).
+
+CI also runs the [browser regression](#browser-host-regression) and checks
+the [WIT component](UI_EFFECTS.md#wit-boundary-prototype) in two hosts.
 
 ## Portable language fixtures
 
@@ -42,8 +49,8 @@ rejections such as redundant or non-exhaustive `case` patterns.
 
 ### Backend conformance contract
 
-`docs/portable-native-support.json` classifies every stable fixture/test ID in
-`tests/language/*.lisp` exactly once:
+[`portable-native-support.json`](portable-native-support.json) classifies each
+stable test ID in [`tests/language/`](../tests/language/) exactly once.
 
 - `supported`: run the canonical assertion through the interpreter and compiled
   Rust, then compare its boolean outcome.
@@ -51,7 +58,7 @@ rejections such as redundant or non-exhaustive `case` patterns.
   diagnostic from downstream native compilation of that same program.
 - `interpreter-only`: retain an explicit reason and the portable test contract.
 
-The five current interpreter-only entries are frontend `test-error` cases.
+The interpreter-only entries are frontend `test-error` cases.
 Their lowering/type contracts run across all four syntaxes. The inventory
 contract rejects missing, duplicate, or unknown IDs and rejection rows without
 an expected diagnostic.
@@ -60,7 +67,7 @@ The native runner retains all fixture definitions. A generic helper can make
 the complete module unsupported even when one assertion does not call it.
 The classification describes that complete program, not every individual
 operator. Native integration fixtures separately prove concrete helper and ABI
-behavior. Their inventory is `docs/native-support.json`.
+behavior. Their inventory is [`native-support.json`](native-support.json).
 
 ### Cross-syntax semantic parity
 
@@ -102,6 +109,7 @@ steps are deliberately data and renderer neutral:
   (assert (= "<button>1</button>" (ui.test.html))))
 ```
 
+For a complete app and its scenarios, see the [counter fixture](../tests/ui/counter.lisp).
 `dispatch` passes a portable action value to the declared reducer. Assertions
 can observe `(ui.test.state)`, the escaped static `(ui.test.html)`, the raw
 renderer-neutral `(ui.test.tree)`, reducer-declared `(ui.test.commands)`, or
@@ -152,81 +160,69 @@ wasm-pack build crates/jisp-wasm --target web --out-dir ../../playground/pkg --o
 scripts/test-playground.sh
 ```
 
-CI installs the pinned `agent-browser` release and runs this command on every
-push and pull request.
+CI installs the pinned `agent-browser` release and runs this command on pull
+requests and pushes to `master`.
 
 ## Native conformance
 
-`native_contract.rs` checks both inventories. The native integration inventory
-names each fixture, owning test, runner, and row in `docs/NATIVE.md`. The portable
-inventory must exactly cover the canonical language test IDs.
+The [contract tests](../crates/jisp-macros/tests/native_contract.rs) check
+the two inventories against the [support matrix](NATIVE.md), fixtures and
+test IDs.
 
-`native_conformance.rs` runs every native integration obligation.
-`native_portable.rs` extracts each canonical assertion and its fixture
-definitions, then uses the same source for interpreter and native execution.
-Supported programs compile and run in one temporary offline Cargo crate.
-Rejected programs compile in a separate pass. Every rejection must include its
-own source file and expected Jisp diagnostic.
+- [`native_conformance.rs`](../crates/jisp-macros/tests/native_conformance.rs)
+  runs the integration obligations.
+- [`native_portable.rs`](../crates/jisp-macros/tests/native_portable.rs)
+  compares each positive canonical Lisp assertion with its native outcome.
+  Supported programs run in one temporary offline Cargo crate. Rejected
+  programs compile in a separate pass. Each rejection must name the source
+  file and expected Jisp diagnostic. The [parity suite](#cross-syntax-semantic-parity)
+  covers the other three syntaxes.
 
-The native runner compares the portable boolean assertion outcome. The dedicated
-differential tests below also compare concrete scalar and collection outputs.
-The portable runner supplies the cross-syntax semantic gate, so the native
-runner uses canonical Lisp source only.
+### Differential and downstream tests
+
+[`native_differential.rs`](../crates/jisp-macros/tests/native_differential.rs)
+compares concrete values returned by the interpreter and `lisp_file!`.
+Its [fixture](../crates/jisp-macros/tests/fixtures/differential.lisp) covers
+scalar and collection operations, callback pipelines, closures, variadics,
+pattern matching and result layouts. When code generation gains a value shape
+or intrinsic, add an export to the fixture and a structural comparison to
+the test. Record the evidence in the [integration inventory](native-support.json).
+
+- [Compile-fail tests](../crates/jisp-macros/tests/native_compile_fail.rs)
+  check that unsupported shapes produce Jisp diagnostics during expansion.
+- [Example tests](../crates/jisp-macros/tests/native_examples.rs) compare the
+  [maintained examples](../examples/README.md) on both execution paths.
+- [Embedding tests](../crates/jisp-macros/tests/native_embedding.rs) build
+  the [downstream crate](../crates/jisp-macros/tests/fixtures/downstream-embedding/)
+  offline. Its paired failure fixture checks the diagnostic, file and range.
+  The macro suite also builds a bigint fixture with a direct `num-bigint`
+  dependency. See [Rust embedding](RUST_EMBEDDING.md) for the manifest.
 
 ## Offline package determinism
 
-Package tests cover local registry indexing, stable sorted lockfiles, verified
-cache reuse after the registry disappears, checksum and malformed-index
+[Package tests](../crates/jisp-cli/src/package_test.rs) cover local registry
+indexing, stable sorted lockfiles, verified cache reuse after the registry
+disappears, checksum and malformed-index
 failures, rollback of provisional lock/cache writes, cache-name collision
 avoidance, and rejection of escaped lockfile sources. Remote registry URLs are
 local failures; no test or command selects a network path.
 
-`crates/jisp-macros/tests/native_differential.rs` compiles one representative
-Jisp module through `jisp_macros::lisp_file!` and compares its native exports
-with the interpreter. The fixture covers scalars, strings, lists,
-closed-object field access, enum `case` expressions, local and returned
-capturing closures, callbacks in `list.map`, `list.filter`, `list.fold`,
-`list.some`, and `list.every`, plus calls through a conditional typed function
-expression, bigint construction/arithmetic, and variadic functions with
-empty/non-empty rest arguments. It also covers `result` patterns for statically typed `obj.get`,
-including an inline closed object and dynamic reads on homogeneous closed
-objects, `option` cases, and `result.try`,
-`result.map`, `result.map-err`, and `result.recover` callbacks that change the
-concrete success or error layout.
-The same fixture separately proves `list.get` and `list.slice` success/error
-boundaries, empty typed callback pipelines, closed-object views (`len`, `has`,
-keys, values, `to-map`), ordered map views (`cat`, `len`, `has`, keys, values),
-and a nested-pattern fallback branch. These are native-only integration rows:
-they exercise generated concrete layouts rather than a portable fixture ID.
-Add an export and a matching structural comparison here whenever native codegen
-gains a supported value shape or intrinsic.
-
-Unsupported native shapes remain covered by explicit `CodegenError` regression
-tests and downstream compile-fail fixtures. The latter build a temporary crate
-that invokes the proc macro and assert its Jisp diagnostic, so unsupported
-shapes never degrade into opaque generated-Rust failures.
-The macro suite also builds and runs a downstream bigint fixture with an
-explicit `num-bigint` dependency, proving the concrete generated ABI instead of
-only inspecting tokens. `native_examples.rs` runs the five maintained examples
-under `examples/` through both paths; three use multiple modules, named domain
-types, and explicit error paths. See `docs/NATIVE.md` for the current boundary
-and ABI promise.
-
-`native_embedding.rs` builds the checked, documented downstream crate in
-`tests/fixtures/downstream-embedding` offline. Its paired failure fixture
-asserts the Jisp type diagnostic, source file, and source range presented by a
-proc-macro expansion.
-
 ## Documentation examples
 
-Runnable examples in `README.md`, `docs/SPEC.md`, and `docs/STDLIB.md` use a
-fenced Jisp source block with a stable `test=<name>` attribute and optional
-`mode=check` or `mode=run`. The `jisp` crate build script extracts these blocks
-and generates one Rust test per example, so they run in the normal workspace
-suite and can be filtered by their name.
+[`crates/jisp/build.rs`](../crates/jisp/build.rs) extracts tagged source blocks
+from [README](../README.md), the [specification](SPEC.md), the
+[standard library](STDLIB.md) and [UI](UI.md). Each block becomes one
+[test](../crates/jisp/tests/readme_examples.rs) in the workspace suite.
 
-Use `mode=run` for an exported, zero-argument `main`; use `mode=check` when an
-example demonstrates a valid module without an entry point. Untagged blocks
-remain ordinary documentation. API signatures and tables in `STDLIB.md` are
-checked against the prelude source during review; add a tagged example whenever
-prose introduces a non-obvious semantic guarantee.
+Use a fence such as `lisp test=readme.hello-lisp mode=run`
+with a stable `test` name unique across all four files.
+
+- `mode=check` (default) checks the module without requiring an entry point.
+- `mode=run` evaluates an exported zero-argument `main`. It checks that
+  execution succeeds without comparing the displayed value.
+
+The extractor accepts `lisp`, `jisp`, `json`, `yaml` and `yml`. Untagged
+blocks and `ws` examples are illustrative. Use the
+[cross-syntax suite](#cross-syntax-semantic-parity) for `ws` coverage.
+Review signatures in [STDLIB.md](STDLIB.md) against the prelude and add
+tagged examples for non-obvious guarantees.

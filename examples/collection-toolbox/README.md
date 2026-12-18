@@ -1,7 +1,12 @@
 # Collection toolbox
 
-`main.lisp` demonstrates immutable list and map updates and evaluates to `16`.
-`unsupported.lisp` intentionally tries a dynamic key on a heterogeneous closed
-object. It must fail before generated Rust because native Jisp has no dynamic
-`Value` fallback. `open-row.lisp` is a generic row function: the interpreter
-can run it, while native codegen rejects its polymorphic layout explicitly.
+[`main.lisp`](main.lisp) maps `(1, 2)` to `(2, 3)` and appends `3`.
+The updated list sums to `8`. Looking up `"third"` in the updated map adds
+`7`, so `main` returns `15`. Both original collections remain unchanged.
+
+Two files illustrate different [native limits](../../docs/NATIVE.md).
+
+- [`unsupported.lisp`](unsupported.lisp) uses a dynamic key on a heterogeneous
+  closed object. Type checking rejects the lookup.
+- [`open-row.lisp`](open-row.lisp) runs in the interpreter, but native
+  code generation rejects the generic function's polymorphic layout.

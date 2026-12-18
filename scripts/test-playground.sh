@@ -31,6 +31,18 @@ PY
 session="jisp-playground-regression-$$"
 server_log=$(mktemp)
 
+report_failure() {
+  echo "Playground regression failed at line $1" >&2
+  agent-browser --session "$session" eval '({
+    status: document.querySelector("#status")?.textContent,
+    error: document.querySelector("#error")?.textContent
+  })' >&2 || true
+  agent-browser --session "$session" errors >&2 || true
+  agent-browser --session "$session" console >&2 || true
+  tail -n 20 "$server_log" >&2
+}
+trap 'report_failure "$LINENO"' ERR
+
 cleanup() {
   agent-browser --session "$session" close >/dev/null 2>&1 || true
   if [[ -n "${server_pid:-}" ]]; then
@@ -68,14 +80,15 @@ JS
   agent-browser --session "$session" wait --fn 'Boolean(document.querySelector("#preview")?.dataset.jispHostProbe)'
 }
 
-agent-browser --session "$session" focus "$input_ref"
+# Enter the sandboxed preview through a pointer event, then type into the focused control.
+agent-browser --session "$session" click "$input_ref"
 request_probe
 agent-browser --session "$session" eval --stdin <<'JS'
 (() => {
 const preview = document.querySelector("#preview");
 const probe = JSON.parse(preview.dataset.jispHostProbe);
 if (probe.active?.tag !== "INPUT" || probe.active.identity !== probe.firstControl?.identity) {
-  throw new Error("The controlled Todo input did not receive browser focus");
+  throw new Error(`The controlled Todo input did not receive browser focus: ${JSON.stringify(probe)}`);
 }
 if (!probe.delegated.includes("input")) {
   throw new Error(`The ordinary input event was not delegated from the host root: ${JSON.stringify(probe)}`);
@@ -88,7 +101,7 @@ preview.dataset.jispExpectedClientWidth = String(probe.viewport.clientWidth);
 })();
 JS
 
-agent-browser --session "$session" fill "$input_ref" "focus survives incremental update"
+agent-browser --session "$session" keyboard inserttext "focus survives incremental update"
 agent-browser --session "$session" wait --fn 'document.querySelector("#status")?.textContent.includes("State updated")'
 request_probe
 agent-browser --session "$session" eval --stdin <<'JS'
@@ -111,7 +124,6 @@ if [[ -z "$input_ref" ]]; then
   echo "The controlled input disappeared after its update." >&2
   exit 1
 fi
-agent-browser --session "$session" focus "$input_ref"
 agent-browser --session "$session" press Control+a
 request_probe
 agent-browser --session "$session" eval --stdin <<'JS'
@@ -156,7 +168,7 @@ if [[ -z "$input_ref" ]]; then
   printf '%s\n' "$snapshot" >&2
   exit 1
 fi
-agent-browser --session "$session" focus "$input_ref"
+agent-browser --session "$session" click "$input_ref"
 request_probe
 agent-browser --session "$session" eval --stdin <<'JS'
 (() => {
