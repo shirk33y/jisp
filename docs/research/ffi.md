@@ -1,17 +1,20 @@
+[Jisp](../../README.md) / [Documentation](../README.md) / [Research](README.md)
+
 # Deferred FFI design notes
 
-FFI is intentionally not implemented.
+Jisp has no FFI yet. To embed Jisp in Rust today, use the
+[proc macros](../guides/embed-in-rust.md).
 
 It is deferred behind the language and native-codegen milestones in
-[ROADMAP.md](../ROADMAP.md), so no prelude API should accidentally become an
+[Roadmap](../roadmap.md), so no prelude API should accidentally become an
 unstable host ABI.
 
 For the complementary multi-host process-runner and portable-value strategy,
-see [MAL and multi-host execution](research/MAL.md). That document is not an
+see [MAL and multi-host execution](mal.md). That document is not an
 FFI design: it deliberately keeps broad process interoperability separate from
 the narrow, native ABI proposed here.
 
-[Interop architecture](research/INTEROP.md) compares the process, component,
+[Interop architecture](interop.md) compares the process, component,
 C-ABI, generated-adapter, and direct-codegen layers. It is the decision guide
 for selecting a host integration without turning a language-specific extension
 mechanism into the Jisp runtime model.

@@ -22,7 +22,7 @@ through one machine-checked support matrix and one realistic Rust embedding.
 1. A native support inventory owned by tests or structured test data.
 2. Differential coverage for every inventory item.
 3. Compile-fail coverage for every intentional native boundary.
-4. `docs/NATIVE.md`, derived from or checked against the inventory.
+4. `docs/reference/native-rust.md`, derived from or checked against the inventory.
 5. At least five executable examples; at least three are nontrivial.
 
 ## 1. Define the support inventory
@@ -105,7 +105,7 @@ row marked `supported`; it does not need to compile every syntax spelling.
 
 ## 3. Documentation contract
 
-Add `docs/NATIVE.md` with five short sections:
+Add `docs/reference/native-rust.md` with five short sections:
 
 1. What native codegen promises.
 2. Supported matrix by value, control flow, helper, and module feature.
@@ -116,7 +116,7 @@ Add `docs/NATIVE.md` with five short sections:
    changes the inventory, test, and document together.
 
 The document must link to the inventory/test location. Do not duplicate long
-function signatures; `docs/STDLIB.md` owns those.
+function signatures; `docs/reference/standard-library.md` owns those.
 
 ## 4. Example suite
 
@@ -147,7 +147,7 @@ Those are separate product decisions.
    gaps; do not add features.
 3. Add differential and compile-fail rows until every current boundary is
    represented.
-4. Add `docs/NATIVE.md`; make its matrix checked or generated from the
+4. Add `docs/reference/native-rust.md`; make its matrix checked or generated from the
    inventory.
 5. Build the compact examples, then the three nontrivial examples, using only
    inventory-supported rows.
@@ -165,7 +165,7 @@ Those are separate product decisions.
 - At least five examples exist; three meet the nontrivial definition above.
 - Every example passes through interpreter and native execution with equal
   observable output, or is an explicit native-rejection example.
-- `docs/NATIVE.md`, `docs/STDLIB.md`, and test inventory do not contradict.
+- `docs/reference/native-rust.md`, `docs/reference/standard-library.md`, and test inventory do not contradict.
 - No new language feature, stdlib item, or universal dynamic ABI is introduced.
 
 ## Follow-up decision

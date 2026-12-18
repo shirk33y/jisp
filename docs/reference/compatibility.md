@@ -1,3 +1,5 @@
+[Jisp](../../README.md) / [Documentation](../README.md) / Reference
+
 # Stability and compatibility
 
 Jisp is pre-1.0. A change is compatible only when its documented contract,
@@ -9,7 +11,7 @@ conformance tests, and diagnostics remain compatible together.
 | Lisp/JSON/YAML/ws normalization | experimental | equivalent portable fixtures retain AST/IR meaning |
 | Interpreter | reference | defines observable Jisp semantics |
 | `jisp_macros::{lisp_file!, lisp_expr!}` | supported embedding surface | source diagnostics and import tracking are maintained |
-| Native Rust layouts | experimental concrete ABI | [native inventories](NATIVE.md) define support and rejection evidence; no `Value` fallback |
+| Native Rust layouts | experimental concrete ABI | [native inventories](native-rust.md) define support and rejection evidence; no `Value` fallback |
 | Generated Rust dependencies | explicit | callers declare `indexmap` and `num-bigint` when generated output needs them |
 | CLI, LSP, and package metadata | experimental | may evolve separately from source semantics |
 
@@ -38,12 +40,12 @@ and explicit generated dependencies compatible when upgrading.
 
 ## Lockfiles and release notes
 
-[Local paths](PACKAGES.md#local-imports) resolve from disk. Registry imports
+[Local paths](packages.md#local-imports) resolve from disk. Registry imports
 require a locked, verified cache entry. Changes to lockfile meaning, macro dependency
 tracking, source syntax normalization, native layouts, or diagnostics require a
 release note. Release notes name affected source forms, macro paths, dependency
 versions, and migration steps.
 
 For supported layouts, compatibility and rejection policy live in
-[NATIVE.md](NATIVE.md). This document owns lifecycle policy, not helper
+[Native Rust](native-rust.md). This document owns lifecycle policy, not helper
 signatures.

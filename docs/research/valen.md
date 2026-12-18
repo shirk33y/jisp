@@ -1,3 +1,5 @@
+[Jisp](../../README.md) / [Documentation](../README.md) / [Research](README.md)
+
 # Valen Rust interop review
 
 This report records a targeted review of
@@ -15,8 +17,8 @@ Jisp has four source syntaxes, one typed Core IR, and an interpreter as the
 semantic reference. Native Rust emission uses concrete layouts. It rejects
 unsupported shapes. It must not use a dynamic `Value` as a compiled ABI.
 
-FFI is not implemented. [FFI future](../FFI_FUTURE.md) owns its required ABI,
-ownership, allocation, error, and panic contracts. [Interop architecture](INTEROP.md)
+FFI is not implemented. [FFI future](ffi.md) owns its required ABI,
+ownership, allocation, error, and panic contracts. [Interop architecture](interop.md)
 owns the layered integration decision. This report does not change either
 contract.
 
@@ -93,7 +95,7 @@ of these items:
 - a positive and a negative end-to-end fixture.
 
 The first implementation must use the stable `jisp-abi/1` direction from
-[Interop architecture](INTEROP.md). It must not require a Rust compiler fork.
+[Interop architecture](interop.md). It must not require a Rust compiler fork.
 
 ## Provenance
 
@@ -107,8 +109,8 @@ independently designed and tested.
 
 ## Related documents
 
-- [FFI future](../FFI_FUTURE.md) owns the preconditions for any FFI work.
-- [Interop architecture](INTEROP.md) owns the integration layers and ABI
+- [FFI future](ffi.md) owns the preconditions for any FFI work.
+- [Interop architecture](interop.md) owns the integration layers and ABI
   direction.
-- [Memory safety](MEMORY_SAFETY.md) defines the current safe-Rust boundary.
-- [Testing](../TESTING.md) owns native conformance and downstream diagnostics.
+- [Memory safety](memory-safety.md) defines the current safe-Rust boundary.
+- [Testing](../internals/testing.md) owns native conformance and downstream diagnostics.

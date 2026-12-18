@@ -1,6 +1,6 @@
 # P2 completion audit
 
-This is an evidence-based audit of the P2 section in `TODO.md`. It marks P2
+This is an evidence-based audit of the historical P2 checklist. It marks P2
 complete for the current language contract and concrete native ABI. Items that
 would require a broader contract are recorded as deferred work, not silently
 implemented through a universal dynamic runtime value.

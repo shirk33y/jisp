@@ -3,7 +3,7 @@ use std::{env, fs, path::PathBuf, process::Command};
 #[test]
 fn documented_manifest_matches_the_executable_downstream_fixture() {
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
-    let docs = fs::read_to_string(root.join("docs/RUST_EMBEDDING.md")).unwrap();
+    let docs = fs::read_to_string(root.join("docs/guides/embed-in-rust.md")).unwrap();
     let manifest =
         fs::read_to_string(fixture_dir("downstream-embedding").join("Cargo.toml")).unwrap();
     let dependencies = manifest.split_once("[dependencies]\n").unwrap().1.trim();

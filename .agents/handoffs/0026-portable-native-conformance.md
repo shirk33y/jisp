@@ -2,11 +2,11 @@
 
 ## Current contract
 
-`docs/portable-native-support.json` assigns exactly one backend obligation to
+`docs/internals/portable-native-support.json` assigns exactly one backend obligation to
 every named test in `tests/language/*.lisp`. Each row gives a reason. Rejection
 rows also give the expected Jisp diagnostic.
 
-`docs/native-support.json` separately owns the 25 native integration contracts.
+`docs/internals/native-support.json` separately owns the 25 native integration contracts.
 Those fixtures prove concrete ABI, helper, import, or proc-macro behavior.
 They no longer claim parity with different portable tests through thematic IDs.
 
@@ -39,10 +39,10 @@ remove fixture definitions silently to turn a rejection into a supported row.
 ## Validation
 
 Run the complete workspace and macro suites as documented in
-[TESTING.md](../../docs/TESTING.md). The macro suite includes the native portable
+[Testing](../../docs/internals/testing.md). The macro suite includes the native portable
 runner and inventory regression tests. Browser and external capability-host
 checks remain separate validation gates.
 
-The implementation queue is [TODO.md](../../TODO.md). Native support and
-compatibility live in [NATIVE.md](../../docs/NATIVE.md) and
-[STABILITY.md](../../docs/STABILITY.md).
+The implementation queue is [next tasks](../../docs/roadmap.md#next). Native support and
+compatibility live in [Native Rust](../../docs/reference/native-rust.md) and
+[Compatibility](../../docs/reference/compatibility.md).

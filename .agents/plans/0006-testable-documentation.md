@@ -9,11 +9,11 @@ semantics.
 ## Problem
 
 The current docs are useful as a snapshot, but most examples are prose-only.
-As the language surface grows, `docs/SPEC.md`, `docs/STDLIB.md`, README examples,
+As the language surface grows, `docs/reference/language.md`, `docs/reference/standard-library.md`, README examples,
 and portable `.lisp` tests can diverge unless one path owns the examples and the
 other paths verify them.
 
-`docs/TESTING.md` also still says the archive was written without executing
+`docs/internals/testing.md` also still says the archive was written without executing
 Rust. That is now stale and should be replaced when this plan is implemented.
 
 ## Design
@@ -70,8 +70,8 @@ Acceptance:
 
 ### P2.2 Convert Core Reference Examples
 
-- Convert representative examples in README, `docs/SPEC.md`, and
-  `docs/STDLIB.md` to runnable doc tests.
+- Convert representative examples in README, `docs/reference/language.md`, and
+  `docs/reference/standard-library.md` to runnable doc tests.
 - Cover at least: numbers, bigint, `case`, `use`, object lookup, list helpers,
   result helpers, and `ui.html`.
 - Keep existing portable `.lisp` tests as regression fixtures; doc examples
@@ -87,7 +87,7 @@ Acceptance:
 
 - Decide which examples live primarily in docs and which live primarily in
   `tests/language`.
-- Add a short convention to `docs/TESTING.md`.
+- Add a short convention to `docs/internals/testing.md`.
 - Replace stale testing text with current commands and doc-test workflow.
 - Add a CI/pre-commit note only after the workflow is stable and quiet.
 

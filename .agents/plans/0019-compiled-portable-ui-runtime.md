@@ -48,7 +48,7 @@ each reducer action, including flattened dynamic child lists. A changed `if`
 condition explicitly discards the prior branch output before execution, so an
 otherwise static replacement branch cannot inherit stale structure.
 M4's pre-implementation ownership and capability contract is documented in
-[`docs/UI_EFFECTS.md`](../../docs/UI_EFFECTS.md): effects remain reducer data,
+[`docs/reference/ui-effects.md`](../../docs/reference/ui-effects.md): effects remain reducer data,
 carry stable owner/id/generation identity, and require deterministic fake-host
 tests before a source-level command API is introduced. `jisp-ui::effects`
 now implements a deterministic command/subscription fake host: it reconciles
@@ -565,7 +565,7 @@ must not be claimed merely because hydration works.
 **Scope**
 
 - Document the pure app/view contract, key semantics, event payload shape, and
-  current full-render limitations in `docs/UI.md`.
+  current full-render limitations in `docs/guides/build-a-ui.md`.
 - Add reference UI scenarios: controlled input, focused input, reordered list,
   conditional subtree, nested components, and class/property changes.
 - Add browser regression tests for focus, selection, scrollbar stability, and

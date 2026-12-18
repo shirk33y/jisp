@@ -1,7 +1,7 @@
 # Plan: native helper conformance (3-hour slice)
 
 **Status:** implemented. The scope below is historical. Current contracts live
-in [TESTING.md](../../docs/TESTING.md).
+in [Testing](../../docs/internals/testing.md).
 
 ## Goal
 
@@ -14,7 +14,7 @@ source-mapped rejection test.
 
 ### 0:00–0:25 — establish the gap ledger
 
-1. Read `docs/native-support.json`, native differential tests, compile-fail
+1. Read `docs/internals/native-support.json`, native differential tests, compile-fail
    fixtures, and the emitted helper surface.
 2. Make a compact checked-in ledger in this plan or the inventory notes:
    `helper -> current proof -> gap -> disposition`.
@@ -57,8 +57,8 @@ do not invent a restriction.
 
 Split only the coarse inventory rows whose new tests demonstrate distinct
 contracts.  Every new row gets a unique runner, fixture, expected observable
-result, and portable test ID when one exists.  Update `docs/NATIVE.md` and
-`docs/TESTING.md` only where the matrix wording would otherwise overclaim.
+result, and portable test ID when one exists.  Update `docs/reference/native-rust.md` and
+`docs/internals/testing.md` only where the matrix wording would otherwise overclaim.
 
 ### 2:45–3:00 — verification and handoff
 

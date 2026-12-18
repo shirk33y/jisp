@@ -1,3 +1,5 @@
+[Jisp](../../README.md) / [Documentation](../README.md) / [Research](README.md)
+
 # JSON/YAML data dialects and raw object literals
 
 Status: research and design direction, 2026-07-15. This document does not

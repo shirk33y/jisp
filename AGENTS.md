@@ -2,10 +2,9 @@
 
 ## Project Context
 
-- This repository is a foundation and handoff package for a Rust implementation of
-  Jisp, not a finished compiler.
-- Start by reading `README.md`, `docs/SPEC.md`, `docs/ARCHITECTURE.md`,
-  `docs/AGENT_HANDOFF.md`, and `TODO.md` before changing language semantics.
+- Jisp is an experimental Lisp implemented in Rust.
+- Start by reading `README.md`, `docs/reference/language.md`, `docs/internals/architecture.md`,
+  `.agents/handoffs/overview.md`, and `docs/roadmap.md` before changing language semantics.
 - Do not redesign surface syntax before completing the existing seams.
 - Treat the `old` branch and earlier TypeScript code as reference material only.
 

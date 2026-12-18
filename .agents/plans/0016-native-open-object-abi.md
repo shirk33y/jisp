@@ -67,7 +67,7 @@ heterogeneous dynamic result by itself.
 ## Required sequence
 
 1. Done: specify `map<str, A>` as `(map str A)` in declared type positions and
-   document `map`/`map.*` in `docs/SPEC.md` and `docs/STDLIB.md`.
+   document `map`/`map.*` in `docs/reference/language.md` and `docs/reference/standard-library.md`.
 2. Done: extend `Type`, unification, expression inference, interpreter
    builtins, JSON schema, and native emission for homogeneous maps. The
    existing row-tail variable remains a row variable, not a map value type.

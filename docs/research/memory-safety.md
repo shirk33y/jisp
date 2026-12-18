@@ -1,3 +1,5 @@
+[Jisp](../../README.md) / [Documentation](../README.md) / [Research](README.md)
+
 # Memory safety: current status and design contract
 
 This note records what Jisp can truthfully claim about memory safety today and
@@ -49,7 +51,7 @@ that no-fallback boundary, including
 and layout rejection for open object rows.
 
 FFI is not currently part of the Jisp surface or implementation contract. It
-is deliberately deferred in [FFI future](../FFI_FUTURE.md); that document
+is deliberately deferred in [FFI future](ffi.md); that document
 requires ownership, allocation, freeing, ABI representation, and panic rules
 before any boundary is added.
 
@@ -151,7 +153,7 @@ boundaries.
 
 ## Related documents
 
-- [Architecture](../ARCHITECTURE.md) defines the compiler and runtime seams.
-- [FFI future](../FFI_FUTURE.md) owns the deferred ABI and ownership design.
-- [Testing](../TESTING.md) owns executable-documentation and native-conformance
+- [Architecture](../internals/architecture.md) defines the compiler and runtime seams.
+- [FFI future](ffi.md) owns the deferred ABI and ownership design.
+- [Testing](../internals/testing.md) owns executable-documentation and native-conformance
   test policy.

@@ -1,22 +1,51 @@
-# Native Rust subset
+[Jisp](../../README.md) / [Documentation](../README.md) / Reference
 
-`jisp_macros::lisp_file!` compiles a checked Jisp module through the normal
-parser, expander, lowerer, type checker, and `jisp-codegen-rust`. It is a
-concrete-layout subset, not a second interpreter and not a `Value` ABI.
+# Native Rust support
 
-See [Rust embedding](RUST_EMBEDDING.md) for macro usage and
-[testing](TESTING.md#native-conformance) for the two inventories.
+Start with `jisp check --types file.lisp`. If that passes, run
+`jisp native-check file.lisp` to compile the generated Rust in a temporary
+crate. See [the CLI](cli.md#generate-and-check-rust) for offline dependencies.
 
-- [`native-support.json`](native-support.json) lists integration tests for helpers,
-  concrete layouts, proc macros, imports, and diagnostics.
-- [`portable-native-support.json`](portable-native-support.json) classifies every named test in
-  `tests/language/*.lisp` exactly once.
+| If your program uses… | What to expect |
+| --- | --- |
+| A record with fixed fields | Generated Rust struct |
+| A dictionary with runtime keys and one value type | `map<str, A>` backed by `IndexMap` |
+| A generic function over arbitrary record fields | [Open rows](../../examples/collection-toolbox/open-row.lisp) require a concrete layout |
+| A computed key on a record with mixed value types | [Type checking rejects the lookup](../../examples/collection-toolbox/unsupported.lisp) |
+| UI nodes or `ui.html` | Run with the interpreter or the browser host |
 
-The integration suite checks every row against its fixture, owning test,
-runner, and table entry. Integration examples do not establish support for a
-different portable program.
+For a consuming Rust crate, see [Rust embedding](../guides/embed-in-rust.md).
+[ABI rules](#abi-rules) describe the generated types. The
+[integration inventory](../internals/native-support.json) lists individual helpers and
+fixtures. The [portable inventory](../internals/portable-native-support.json) covers
+entire programs. [Testing](../internals/testing.md#native-conformance) explains how to
+update both.
+
+## Rejections and diagnostics
+
+Native compilation deliberately rejects host/UI values, dynamic access to a
+heterogeneous object, and polymorphic row definitions. A downstream crate must
+receive a Jisp diagnostic during macro expansion; it must not receive opaque
+generated-Rust errors. Unresolved types and unrepresentable function values are
+likewise outside the native ABI. There is no source form that asks codegen to
+fall back to `jisp_eval::Value`.
+
+## ABI rules
+
+- Scalars use native Rust scalars; strings are owned `String`; lists are
+  `Vec<T>`; maps are `indexmap::IndexMap<String, T>`; bigints are
+  `num_bigint::BigInt`.
+- Closed `obj` rows become generated structs. Native operations clone/update
+  snapshots instead of exposing shared mutable runtime values.
+- Functions and closures carry their inferred concrete types. Variadic direct
+  calls pass a concrete `Vec<T>` rest value; codegen does not expose a dynamic
+  callable ABI.
+- Enums, `option`, and `result` use generated concrete Rust enum layouts.
 
 ## Native integration contracts
+
+The table below links each supported feature or rejection to the name of
+its test fixture. Find the full paths in the [inventory](../internals/native-support.json).
 
 | id | source fixture | backend obligation | native expectation |
 | --- | --- | --- | --- |
@@ -45,27 +74,6 @@ different portable program.
 | ui-values | unsupported_ui_html.lisp | intentionally-rejected | Jisp diagnostic at macro expansion |
 | heterogeneous-dynamic-objects | collection-toolbox/unsupported.lisp | intentionally-rejected | Jisp diagnostic at macro expansion |
 | open-row-polymorphism | collection-toolbox/open-row.lisp | intentionally-rejected | concrete-layout diagnostic at macro expansion |
-
-## Rejections and diagnostics
-
-Native compilation deliberately rejects host/UI values, dynamic access to a
-heterogeneous object, and polymorphic row definitions. A downstream crate must
-receive a Jisp diagnostic during macro expansion; it must not receive opaque
-generated-Rust errors. Unresolved types and unrepresentable function values are
-likewise outside the native ABI. There is no source form that asks codegen to
-fall back to `jisp_eval::Value`.
-
-## ABI rules
-
-- Scalars use native Rust scalars; strings are owned `String`; lists are
-  `Vec<T>`; maps are `indexmap::IndexMap<String, T>`; bigints are
-  `num_bigint::BigInt`.
-- Closed `obj` rows become generated structs. Native operations clone/update
-  snapshots instead of exposing shared mutable runtime values.
-- Functions and closures carry their inferred concrete types. Variadic direct
-  calls pass a concrete `Vec<T>` rest value; codegen does not expose a dynamic
-  callable ABI.
-- Enums, `option`, and `result` use generated concrete Rust enum layouts.
 
 ## Portable corpus
 

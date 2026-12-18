@@ -1,6 +1,8 @@
+[Jisp](../../README.md) / [Documentation](../README.md) / Reference
+
 # Packages and registry policy
 
-Create a package with [`jisp init`](CLI.md#run-a-program). The generated
+Create a package with [`jisp init`](cli.md#run-a-program). The generated
 `jisp.toml` names the entry file. Add a `[dependencies]` section to use
 other modules outside the package.
 
@@ -34,7 +36,7 @@ For `(import math "math")` the resolver first checks the importing file's
 directory for `math`, then tries `.lisp`, `.jisp`, `.ws`, `.json`, `.yaml` and
 `.yml` in order. If no local module matches a single name, it looks for a
 dependency in `jisp.toml` in that directory and its ancestors. Dependency
-paths are relative to the manifest. Use [`jisp check --deps`](CLI.md#check-and-format)
+paths are relative to the manifest. Use [`jisp check --deps`](cli.md#check-and-format)
 to see the resolved paths.
 
 ## Offline registry
@@ -108,5 +110,5 @@ can resolve directly from disk without a registry lock.
 
 `jisp lock` rejects HTTP and HTTPS registry lookups when it needs a new
 entry. The CLI and proc macros never download registry sources. See the
-[offline tests](TESTING.md#offline-package-determinism) and
-[roadmap](../ROADMAP.md#intentionally-deferred) for the current boundary.
+[offline tests](../internals/testing.md#offline-package-determinism) and
+[roadmap](../roadmap.md#intentionally-deferred) for the current boundary.

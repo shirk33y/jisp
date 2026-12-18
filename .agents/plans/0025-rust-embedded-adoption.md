@@ -19,14 +19,14 @@ and diagnosable in a downstream crate.
 
 ## Deliverables
 
-1. `docs/STABILITY.md` defines the compatibility contract.
+1. `docs/reference/compatibility.md` defines the compatibility contract.
 2. One documented public Rust embedding path, including generated dependencies.
 3. Downstream integration coverage for supported code and mapped failures.
 4. Focused diagnostics/LSP improvements on the embedding workflow.
 
 ## 1. Define stability before promising it
 
-Write `docs/STABILITY.md` with concise labels:
+Write `docs/reference/compatibility.md` with concise labels:
 
 | Surface | Initial label | Contract |
 | --- | --- | --- |
@@ -40,14 +40,14 @@ Write `docs/STABILITY.md` with concise labels:
 
 Define: versioning rule, deprecation window, macro/source compatibility,
 lockfile compatibility, generated-code compatibility, and what requires a
-release note. Link `docs/NATIVE.md`; do not duplicate its matrix.
+release note. Link `docs/reference/native-rust.md`; do not duplicate its matrix.
 
 ## 2. Make one public embedding path excellent
 
 Choose and document `jisp_macros::lisp_file!` as the canonical item-emitting
 path and `lisp_expr!` for an exported zero-argument `main` expression.
 
-Create `docs/RUST_EMBEDDING.md` with only:
+Create `docs/guides/embed-in-rust.md` with only:
 
 1. minimal downstream `Cargo.toml`;
 2. one item macro example;
@@ -55,7 +55,7 @@ Create `docs/RUST_EMBEDDING.md` with only:
 4. imports and Cargo rebuild tracking;
 5. generated dependency requirements and bigint example;
 6. expected Jisp diagnostic when native support rejects source;
-7. link to `docs/NATIVE.md` for support, not copied helper signatures.
+7. link to `docs/reference/native-rust.md` for support, not copied helper signatures.
 
 Add a downstream fixture that builds exactly the documented crate. Keep it
 offline and path-based. It must prove both a successful compiled call and a
@@ -83,7 +83,7 @@ UI screenshots.
 
 ## 4. Acceptance
 
-- `docs/STABILITY.md` and `docs/RUST_EMBEDDING.md` own their contracts and link
+- `docs/reference/compatibility.md` and `docs/guides/embed-in-rust.md` own their contracts and link
   to the existing native inventory.
 - A copied documented downstream crate builds offline and executes a native
   export.

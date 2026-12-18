@@ -1,8 +1,14 @@
+[Jisp](../../README.md) / [Documentation](../README.md) / Reference
+
 # Standard library
 
+[Numbers](#numeric-operators-and-math) · [Strings](#str) · [Lists](#list) ·
+[Objects](#obj) · [Maps](#map) · [Results and options](#result-and-option) ·
+[UI and I/O](#ui-and-io) · [Examples](#runnable-examples)
+
 The type checker and interpreter provide the functions below without imports.
-For Rust code generation, check the [native support matrix](NATIVE.md) and
-the [generated-code dependencies](RUST_EMBEDDING.md) for maps and bigints.
+For Rust code generation, check the [native support matrix](native-rust.md) and
+the [generated-code dependencies](../guides/embed-in-rust.md) for maps and bigints.
 
 `A`, `B`, `E`, and `F` denote inferred type variables. `N` means one matching
 numeric type: `int`, `bigint`, or `float`. `(... A)` means zero or more
@@ -11,7 +17,7 @@ arity shown in the signature; a variadic function is not valid there.
 
 Compiler forms such as `def`, `export`, `fn`, `let`, `if`, `case`, `use`,
 `type`, `import`, `obj`, `list`, `str`, quoting, and field lookup (`.`) are not
-stdlib functions. Their syntax is specified in [SPEC.md](SPEC.md).
+stdlib functions. Their syntax is specified in [Language](language.md).
 
 ## Constructors and equality
 
@@ -29,7 +35,7 @@ stdlib functions. Their syntax is specified in [SPEC.md](SPEC.md).
 Numbers never coerce implicitly. Matching integer operations are checked and
 division by zero is an error. `/` truncates integer and bigint results toward
 zero; `//` and `%` use Euclidean division and remainder. See [Numbers in the
-language specification](SPEC.md#numbers) for the full contract.
+language specification](language.md#numbers) for the full contract.
 
 | Function | Signature | Description | Example |
 | --- | --- | --- | --- |
@@ -159,22 +165,23 @@ from it. `option` deliberately has only its constructors; consume it with
 
 | Function | Signature | Description | Example |
 | --- | --- | --- | --- |
-| `ui.html` | `(A) -> str` | Static HTML renderer for a UI node; escapes text and attributes, flattens child lists, and ignores event/key metadata. See [UI.md](UI.md). | `(ui.html (save-button))` |
+| `ui.html` | `(A) -> str` | Static HTML renderer for a UI node; escapes text and attributes, flattens child lists, and ignores event/key metadata. See [UI guide](../guides/build-a-ui.md). | `(ui.html (save-button))` |
 | `ui.node` | `(A) -> ui.node` | Internal identity marker emitted by the UI lowerer so heterogeneous UI children share one renderer-neutral type. UI source should use explicit elements and `text`, not call this directly. | `(button (text "Save"))` |
 | `ui.local` | `(A, (A, (A) -> ui.local-action) -> ui.node) -> ui.node` | Opt-in executor-owned state for one mounted component instance in an update-driven JUIR app; it is not supported by static `ui.html`. The callback binds `(state set-state)`; calling the setter from an event updates that instance without invoking the app reducer. Stable component paths and keyed `for` rows retain their cells through reordering; unkeyed dynamic rows reset on a collection change. | `(ui.local false (fn (open set-open) (button (on click (emit (set-open (not open)))) (text "Toggle"))))` |
 | `ui.local.result` | `(A, list<ui.command>, list<ui.subscription>) -> ui.local-action` | Event-scoped local result: updates the owning `ui.local` state and replaces its complete declared resource snapshot. It is rejected from a non-local handler; completion actions go through the app reducer. | `(ui.local.result true (list (ui.command "save" "storage.write" 1 request false ok err)) (list))` |
 | `ui.action` | `(str, list<A>) -> ui.action-template` | Declares a portable action variant with static JSON-shaped fields. | `(ui.action "Saved" (list 42))` |
 | `ui.action-result` | `(str, list<A>) -> ui.action-template` | Like `ui.action`, then appends the successful capability result as the final action field. | `(ui.action-result "Loaded" (list))` |
 | `ui.action-error` | `(str, list<A>) -> ui.action-template` | Like `ui.action`, then appends a JSON `{code, message}` host error as the final action field. | `(ui.action-error "LoadFailed" (list))` |
-| `ui.command` | `(str, str, int, A, bool, ui.action-template, ui.action-template) -> ui.command` | Creates a versioned command declaration: `(id capability version request replace on-ok on-error)`. Completion templates are data, never callbacks. | `(ui.command "save:1" "storage.write" 1 (obj "key" "draft") true (ui.action "Saved" (list)) (ui.action-error "SaveFailed" (list)))` |
+| `ui.command` | `(str, str, int, A, bool, ui.action-template, ui.action-template) -> ui.command` | Creates a versioned command declaration: `(id capability version request replace on-ok on-error)`. Completion templates are data, never callbacks. | `(ui.command "save:1" "storage.write" 1 (obj "key" "draft" "value" "Plan") true (ui.action "Saved" (list)) (ui.action-error "SaveFailed" (list)))` |
 | `ui.subscription` | `(str, str, int, A, bool, ui.action-template, ui.action-template) -> ui.subscription` | Creates a versioned subscription declaration with the same completion-template order as `ui.command`. | `(ui.subscription "clock" "timer.tick" 1 (obj "every-ms" 1000) false (ui.action-result "Tick" (list)) (ui.action-error "ClockFailed" (list)))` |
 | `ui.result` | `(A, list<ui.command>, list<ui.subscription>) -> ui.update-result<A>` | Explicit reducer result carrying next state and declarative resources; it does not execute effects and is invalid from a view. | `(ui.result next-state (list command) (list subscription))` |
 | `io.println` | `(A) -> null` | Writes a display value followed by a newline. | `(io.println "Hello")` |
 
 ## Runnable examples
 
-These longer examples exercise representative API contracts in the normal test
-suite. The per-function examples above are concise call-site references.
+### Transform and sum a list
+
+Adding one to each item gives `[2, 3, 4]`. Folding with addition returns `9`.
 
 ```lisp test=stdlib.list-pipeline mode=run
 (export main
@@ -186,6 +193,12 @@ suite. The per-function examples above are concise call-site references.
         (fn (value) (+ value 1))
         (list 1 2 3)))))
 ```
+
+### Continue on success with `use`
+
+The parser returns `(ok 2)` for `"two"`. The callback adds one, so the
+program returns the success variant with `3`. Any other input produces
+`(err "bad count")` and skips the callback.
 
 ```lisp test=stdlib.result-use mode=run
 (def parse-count
@@ -200,6 +213,10 @@ suite. The per-function examples above are concise call-site references.
       (ok (+ value 1)))))
 ```
 
+### Count extra arguments
+
+The first argument is `40` and there are two more arguments, so this returns `42`.
+
 ```lisp test=stdlib.variadic mode=run
 (def count-rest
   (fn (first ... rest)
@@ -208,6 +225,10 @@ suite. The per-function examples above are concise call-site references.
 (export main
   (fn () (count-rest 40 1 2)))
 ```
+
+### Escape text and attributes
+
+The HTML renderer escapes the angle brackets in the title and the ampersand in the label.
 
 ```lisp test=stdlib.ui-html mode=run
 (component save-button ()

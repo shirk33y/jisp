@@ -1,3 +1,5 @@
+[Jisp](../../README.md) / [Documentation](../README.md) / [Research](README.md)
+
 # Gleam reference
 
 Jisp uses the Gleam compiler as a design reference for a small, statically typed,
@@ -14,7 +16,7 @@ Reference checkout:
 No Gleam source code is vendored in this repository.
 
 For the separate question of JSON source, multi-host runners, and native host
-extensions, see [MAL and multi-host execution](MAL.md).
+extensions, see [MAL and multi-host execution](mal.md).
 
 ## Ported or inspired features
 
