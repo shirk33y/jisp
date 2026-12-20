@@ -109,12 +109,12 @@ counts from zero. Ask for the third job and then a fourth.
 ```
 
 Use [`case`](../reference/language.md#pattern-matching) to handle both
-outcomes. The first branch passes the duration to `label`, which adds
+outcomes. The first branch passes the duration to `format-seconds`, which adds
 the unit. The second ignores the error with `_` and returns a message.
 
 ```lisp
-(defn label (t) (str.cat (str.from t) "s"))
-(defn report (i) (case (list.get seconds i) ((ok t) (label t)) ((err _) "no job")))
+(defn format-seconds (t) (str.cat (str.from t) "s"))
+(defn report (i) (case (list.get seconds i) ((ok t) (format-seconds t)) ((err _) "no job")))
 (report 2)
 (report 3)
 ```
