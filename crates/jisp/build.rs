@@ -35,14 +35,17 @@ fn main() {
     let manifest_dir = PathBuf::from(env::var("CARGO_MANIFEST_DIR").expect("manifest directory"));
     let root = manifest_dir.join("../..");
     let documents = [
-        ("README.md", root.join("README.md")),
-        ("docs/SPEC.md", root.join("docs/SPEC.md")),
-        ("docs/STDLIB.md", root.join("docs/STDLIB.md")),
-        ("docs/UI.md", root.join("docs/UI.md")),
+        "README.md",
+        "docs/getting-started.md",
+        "docs/reference/source-formats.md",
+        "docs/reference/language.md",
+        "docs/reference/standard-library.md",
+        "docs/guides/build-a-ui.md",
     ];
     let mut names = HashSet::new();
     let mut examples = vec![];
-    for (document, path) in documents {
+    for document in documents {
+        let path = root.join(document);
         println!("cargo:rerun-if-changed={}", path.display());
         let markdown = fs::read_to_string(&path)
             .unwrap_or_else(|error| panic!("failed to read {}: {error}", path.display()));
@@ -109,7 +112,7 @@ fn extract_examples(
 fn parse_fence_info(document: &str, info: &str, line: usize) -> Option<(String, String, Mode)> {
     let mut tokens = info.split_whitespace();
     let syntax = tokens.next()?;
-    if !matches!(syntax, "lisp" | "jisp" | "json" | "yaml" | "yml") {
+    if !matches!(syntax, "lisp" | "jisp" | "json" | "yaml" | "yml" | "ws") {
         return None;
     }
 
@@ -151,6 +154,7 @@ fn generate_tests(examples: &[DocExample]) -> String {
             "lisp" | "jisp" => "lisp",
             "json" => "json",
             "yaml" | "yml" => "yaml",
+            "ws" => "ws",
             _ => unreachable!("syntax was validated while extracting examples"),
         };
         let file = format!("{}#{}.{}", example.document, example.name, extension);

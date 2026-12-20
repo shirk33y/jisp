@@ -1,3 +1,5 @@
+[Jisp](../../README.md) / [Documentation](../README.md) / [Research](README.md)
+
 # IO, storage, and host capabilities
 
 > Research and design direction, 2026-07-15. This document does **not** add a
@@ -36,7 +38,7 @@ runner / host adapter
 This follows the existing UI-effects rule: Jisp produces declarative work;
 hosts execute it. A view or macro does not perform host work, and Jisp source
 does not obtain arbitrary Node, Python, or Rust globals. See
-[UI effects](../UI_EFFECTS.md) and [the multi-host report](MAL.md).
+[UI effects](../reference/ui-effects.md) and [the multi-host report](mal.md).
 
 ## Scope and terminology
 

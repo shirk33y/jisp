@@ -1,3 +1,5 @@
+[Jisp](../../README.md) / [Documentation](../README.md) / [Research](README.md)
+
 # Rust Lisp implementations: targeted inspiration
 
 Status: research snapshot, 2026-07-16. This report changes no Jisp contract.

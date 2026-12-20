@@ -1,68 +1,33 @@
+[Jisp](../README.md) / Documentation
+
 # Jisp documentation
 
-[Quick start](../README.md#quick-start) · [Examples](../examples/README.md) ·
-[CLI reference](CLI.md) · [UI playground](https://shirk33y.github.io/jisp/)
+- [Take the language tour](guides/language-tour.md) — try short expressions in the REPL and compare results.
+- [Write your first program](getting-started.md) — create a package, filter HTTP responses and catch a type error.
+- [Coming from Rust?](guides/jisp-for-rust-users.md) Compare expressions, collections and error handling side by side.
+- [Try the UI playground](https://shirk33y.github.io/jisp/) in your browser without installing Rust.
 
-## Write and run Jisp
+## Guides
 
-| Task | Start here |
+- [Build a UI](guides/build-a-ui.md) — render a task list and test a counter.
+- [Embed Jisp in Rust](guides/embed-in-rust.md) — call a function or evaluate an expression.
+- [Troubleshoot a program](guides/troubleshooting.md) — locate a failing import, type error or native build issue.
+- [Browse examples](../examples/README.md) — compare the interpreter and compiled output.
+
+## Reference
+
+| Topic | Pages |
 | --- | --- |
-| Choose a syntax or understand a language rule | [Language specification](SPEC.md), [`ws` indentation](SPEC.md#indentation-based-ws), [canonical JSON](SPEC.md#canonical-json) |
-| Look up a function or its types | [Standard library](STDLIB.md) and [runnable examples](STDLIB.md#runnable-examples) |
-| Run a program, start the REPL or configure an editor | [CLI](CLI.md) |
-| Resolve imports and lock dependencies offline | [Packages](PACKAGES.md) |
-| Trace an error to its source | [Diagnostics](DIAGNOSTICS.md) |
+| Writing Jisp | [Language](reference/language.md) · [Source formats](reference/source-formats.md) · [Standard library](reference/standard-library.md) |
+| Project tools | [CLI and REPL](reference/cli.md) · [Packages and dependencies](reference/packages.md) |
+| Interactive apps | [Elements and directives](guides/build-a-ui.md#explicit-directives) · [Commands and subscriptions](reference/ui-effects.md) |
+| Rust integration | [Native support](reference/native-rust.md) · [Compatibility](reference/compatibility.md) |
 
-## Embed in Rust
+## Working on Jisp
 
-- [Rust embedding](RUST_EMBEDDING.md) shows how to compile a file into Rust
-  items or an expression and which dependencies the consuming crate needs.
-- [Native Rust subset](NATIVE.md) lists supported layouts and intentional
-  rejections. The [integration inventory](native-support.json) covers helpers
-  and ABI tests. The [portable inventory](portable-native-support.json)
-  classifies complete test programs.
-- [Stability and compatibility](STABILITY.md) covers upgrades, changes to
-  generated code and release notes.
+Start with [Contributing](../CONTRIBUTING.md) and the [roadmap](roadmap.md).
+For implementation details, see [architecture](internals/architecture.md),
+[diagnostics](internals/diagnostics.md), the [UI runtime](internals/ui-runtime.md)
+and [testing](internals/testing.md).
 
-## Build a UI
-
-- Start with [components and elements](UI.md) and the
-  [static HTML example](../examples/ui_components.lisp).
-- Add [state and event handlers](UI.md#update-driven-applications), then
-  [commands and subscriptions](UI_EFFECTS.md).
-- Compare the [browser provider](UI_EFFECTS.md#playground-browser-provider)
-  with the [WIT prototype](UI_EFFECTS.md#wit-boundary-prototype).
-  [Portable UI tests](TESTING.md#portable-ui-scenarios) exercise reducers
-  and resource declarations without a browser.
-
-## Work on the implementation
-
-- [Architecture](ARCHITECTURE.md) maps the frontend, runtime and hosts to
-  their crates. [Testing](TESTING.md) covers local checks and CI.
-- [Contributor workflow](../AGENTS.md) and [agent handoff](AGENT_HANDOFF.md)
-  describe repository conventions and where to resume work.
-- The [roadmap](../ROADMAP.md) sets direction. [TODO](../TODO.md) orders
-  unfinished implementation work.
-
-Keep each rule in the document that owns it. Link to that document from
-other pages. Follow the [documentation test convention](TESTING.md#documentation-examples)
-for runnable examples.
-
-## Research and design history
-
-These notes explain design decisions and proposals. For implemented behavior,
-use the specification and reference pages above.
-
-- **Compiler design** — [Gleam mapping](research/GLEAM.md),
-  [Rust Lisp implementations](research/RUST_LISP_IMPLEMENTATIONS.md),
-  [JSON and YAML dialects](research/JSON_DATA_DIALECTS.md).
-- **Memory** — [memory safety audit](research/MEMORY_SAFETY.md),
-  [ownership and allocation strategies](research/OWNERSHIP_QUEST.md).
-- **Host integration** — [MAL and multi-host execution](research/MAL.md),
-  [interop architecture](research/INTEROP.md), [Valen review](research/VALEN.md),
-  [I/O and storage](research/IO_STORAGE.md), [deferred FFI design](FFI_FUTURE.md).
-- **Implementation plans** — [all plans](../.agents/plans/),
-  [portable UI runtime](../.agents/plans/0019-compiled-portable-ui-runtime.md),
-  [indentation reader](../.agents/plans/0023-indentation-reader-syntax-evaluation.md),
-  [post-P2 priorities](../.agents/plans/0022-non-toy-project-plan.md),
-  [native conformance](../.agents/plans/0024-native-conformance-and-examples.md).
+[Research notes](research/README.md) collect design comparisons and proposals.

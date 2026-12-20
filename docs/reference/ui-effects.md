@@ -1,28 +1,29 @@
+[Jisp](../../README.md) / [Documentation](../README.md) / Reference
+
 # UI commands, subscriptions, and ownership
 
-> Design contract. `jisp-ui::effects::FakeHost` implements deterministic
-> command and subscription reconciliation for host tests. `ui.result` carries
-> reducer-declared resources as data. Fixture-only `ui.test` can deterministically
-> deliver their completion actions. The playground also provides two deliberately
-> narrow browser capabilities; it is not a general browser command runtime.
+A [counter](../guides/build-a-ui.md#update-driven-applications) only needs
+to update its state. To save that state or start a timer, return `ui.result`
+from the reducer. The host performs the work and sends back an action.
 
-Jisp UI keeps Model–View–Update: `view` is pure and `(update state action)`
-calculates the next immutable state. Effects are declarative data emitted by
-`update` or a scoped `ui.local.result`; they are never work performed by a
-view, macro, event expression, or renderer.
-Synchronous `prevent-default`, `stop-propagation`, and `capture` remain event
-policies, not commands.
+| Need | Use | Playground example |
+| --- | --- | --- |
+| Save a draft once | `ui.command` | [Storage write](../../playground/examples/effects.lisp) |
+| Receive repeated ticks | `ui.subscription` | [Timer](../../playground/examples/effects.lisp) |
+| Keep state inside one mounted component | `ui.local` | [Local state](../../playground/examples/local-state.lisp) |
+| Own commands in a component | `ui.local.result` | [Local effects](../../playground/examples/local-effects.lisp) |
+
+See [browser capabilities](#playground-browser-provider) for request formats
+and [testing](#capability-negotiation-and-testing) for simulated completions.
+Event modifiers such as `prevent-default` take effect synchronously.
+
+[Reducer](#reducer-outcome) · [Ownership](#subscriptions-and-local-ownership) ·
+[Wasm API](#wasm-host-api) · [WIT prototype](#wit-boundary-prototype)
 
 ## Reducer outcome
 
-The semantic result is:
-
-```text
-UpdateResult { state: Value, commands: [Command], subscriptions: [Subscription] }
-```
-
-An ordinary `state` return is shorthand for empty lists. The explicit source
-form is deliberately narrow:
+Returning plain state clears the reducer's resource lists. To declare the
+next set of resources, return the following form.
 
 ```lisp
 (ui.result next-state commands subscriptions)
@@ -73,8 +74,8 @@ use the same id for a command and a subscription.
 
 The [constructor](#reducer-outcome) specifies the capability name and version,
 request, replacement flag and completion templates. The host validates the
-request and controls permissions. See the [app](../playground/examples/effects.lisp)
-and [local component](../playground/examples/local-effects.lisp) examples.
+request and controls permissions. See the [app](../../playground/examples/effects.lisp)
+and [local component](../../playground/examples/local-effects.lisp) examples.
 
 ## Reconciliation and cancellation
 
@@ -210,8 +211,8 @@ handles timeouts and cancellation for its own operations.
 
 ## Wasm host API
 
-The [playground host](../playground/app.js) uses the following sequence with
-[`PlaygroundSession`](../crates/jisp-wasm/src/lib.rs).
+The [playground host](../../playground/app.js) uses the following sequence with
+[`PlaygroundSession`](../../crates/jisp-wasm/src/lib.rs).
 
 1. Load a `ui.app` program. Call
    `session.configure_effect_host(JSON.stringify(capabilities))` once.
@@ -256,7 +257,7 @@ fake-host tests, and a browser integration test.
 
 ## WIT boundary prototype
 
-[`../wit/jisp-ui-capabilities.wit`](../wit/jisp-ui-capabilities.wit) declares
+[`../wit/jisp-ui-capabilities.wit`](../../wit/jisp-ui-capabilities.wit) declares
 the first Component Model boundary: version negotiation plus coarse
 `storage-write`, `timer-sleep`, and `navigate` operations. It intentionally
 does not expose the structural UI tree, DOM nodes, CSS tokens, event objects,
@@ -279,7 +280,7 @@ request validation for `storage.write@1` and `timer.sleep@1`; navigation
 returns `unsupported-capability`, and it intentionally does no I/O. CI builds
 the component and invokes that exact artifact through two independent Component
 Model hosts: the pinned Wasmtime CLI and JCO-transpiled JavaScript on Node.
-[`scripts/verify-ui-capability-component-hosts.sh`](../scripts/verify-ui-capability-component-hosts.sh)
+[`scripts/verify-ui-capability-component-hosts.sh`](../../scripts/verify-ui-capability-component-hosts.sh)
 checks the advertised capability list, successful storage/timer calls, invalid
 requests, and the stable unsupported-navigation error in both hosts. The script
 uses temporary generated JavaScript and npm dependencies only; WIT remains the
@@ -296,4 +297,4 @@ single checked-in ABI contract.
 - Optional AOT lowering of stable JUIR templates into host-language UI code.
   WIT describes this coarse capability boundary, never DOM patch operations.
 
-See also [UI components](UI.md) and [deferred FFI design](FFI_FUTURE.md).
+See also [UI components](../guides/build-a-ui.md) and [deferred FFI design](../research/ffi.md).

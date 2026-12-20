@@ -21,7 +21,7 @@ struct InventoryRow {
 #[test]
 fn native_inventory_runs_declared_obligations() {
     let inventory: Vec<InventoryRow> =
-        serde_json::from_str(include_str!("../../../docs/native-support.json"))
+        serde_json::from_str(include_str!("../../../docs/internals/native-support.json"))
             .expect("native support inventory must be valid JSON");
     let mut runners = HashSet::new();
 

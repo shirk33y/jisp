@@ -22,9 +22,9 @@ struct InventoryRow {
 fn native_inventory_is_backed_by_fixtures_tests_and_docs() {
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
     let inventory: Vec<InventoryRow> =
-        serde_json::from_str(include_str!("../../../docs/native-support.json"))
+        serde_json::from_str(include_str!("../../../docs/internals/native-support.json"))
             .expect("native support inventory must be valid JSON");
-    let docs = fs::read_to_string(root.join("docs/NATIVE.md")).unwrap();
+    let docs = fs::read_to_string(root.join("docs/reference/native-rust.md")).unwrap();
 
     assert!(!inventory.is_empty());
     for heading in [
@@ -35,7 +35,7 @@ fn native_inventory_is_backed_by_fixtures_tests_and_docs() {
     ] {
         assert!(
             docs.contains(heading),
-            "docs/NATIVE.md is missing `{heading}`"
+            "docs/reference/native-rust.md is missing `{heading}`"
         );
     }
 
@@ -84,7 +84,7 @@ fn native_inventory_is_backed_by_fixtures_tests_and_docs() {
         );
         assert!(
             docs.contains(&format!("| {} |", row.id)),
-            "{} is absent from docs/NATIVE.md",
+            "{} is absent from docs/reference/native-rust.md",
             row.id
         );
     }

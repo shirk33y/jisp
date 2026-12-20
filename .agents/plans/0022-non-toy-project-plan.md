@@ -25,10 +25,10 @@ needs the most documentation, examples, and ecosystem work.
 1. **Conformance.** Cover every supported native value shape and helper with
    interpreter/native differential tests, compile-fail fixtures, diagnostic
    snapshots, source-syntax equivalence tests, and executable documentation.
-2. **Native boundary.** Add `docs/NATIVE.md`: supported matrix, interpreter-only
+2. **Native boundary.** Add `docs/reference/native-rust.md`: supported matrix, interpreter-only
    features, intentional rejections, ABI constraints, generated dependencies,
    and parity policy.
-3. **Compatibility.** Add `docs/STABILITY.md`: experimental/stable labels,
+3. **Compatibility.** Add `docs/reference/compatibility.md`: experimental/stable labels,
    SemVer, language and syntax versions, lockfile/macro/codegen compatibility,
    and deprecation rules.
 

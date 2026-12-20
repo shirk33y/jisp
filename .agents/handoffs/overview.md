@@ -6,15 +6,15 @@ here.
 
 ## Read first
 
-1. [README](../README.md) for entry points and current capability summary.
-2. [Specification](SPEC.md) for language semantics.
-3. [Architecture](ARCHITECTURE.md) for crate boundaries and invariants.
-4. [Roadmap](../ROADMAP.md) and [TODO](../TODO.md) for priority and unfinished
+1. [README](../../README.md) for entry points and current capability summary.
+2. [Specification](../../docs/reference/language.md) for language semantics.
+3. [Architecture](../../docs/internals/architecture.md) for crate boundaries and invariants.
+4. [Roadmap and open work](../../docs/roadmap.md) for priority and unfinished
    work.
-5. [Testing](TESTING.md) before adding a behavior contract or a native feature.
+5. [Testing](../../docs/internals/testing.md) before adding a behavior contract or a native feature.
 
-Read [Gleam research](research/GLEAM.md) when adapting compiler design ideas,
-and [MAL research](research/MAL.md) when changing JSON source, host execution,
+Read [Gleam research](../../docs/research/gleam.md) when adapting compiler design ideas,
+and [MAL research](../../docs/research/mal.md) when changing JSON source, host execution,
 or FFI direction.
 
 ## Stable seams
@@ -41,4 +41,4 @@ or FFI direction.
 - Preserve source ranges and macro-origin diagnostics through every frontend
   transformation.
 - Keep runnable documentation examples tagged as described in
-  [Testing](TESTING.md#documentation-examples).
+  [Testing](../../docs/internals/testing.md#documentation-examples).

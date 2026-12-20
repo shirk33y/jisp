@@ -1,7 +1,7 @@
 # Plan: cross-syntax semantic parity (3–4 hours)
 
 **Status:** implemented. The scope below is historical. Current contracts live
-in [TESTING.md](../../docs/TESTING.md).
+in [Testing](../../docs/internals/testing.md).
 
 ## Why this is a real timebox
 
@@ -77,7 +77,7 @@ difference in the test harness.
 ### 3:05–3:30 — documentation, gate, handoff
 
 Document the exact parity promise, intentional diagnostic-span exception, and
-fixture authoring rule in `docs/TESTING.md`. Run:
+fixture authoring rule in `docs/internals/testing.md`. Run:
 
 ```text
 cargo fmt --all -- --check

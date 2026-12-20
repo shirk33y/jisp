@@ -4,7 +4,7 @@
 The updated list sums to `8`. Looking up `"third"` in the updated map adds
 `7`, so `main` returns `15`. Both original collections remain unchanged.
 
-Two files illustrate different [native limits](../../docs/NATIVE.md).
+Two files illustrate different [native limits](../../docs/reference/native-rust.md).
 
 - [`unsupported.lisp`](unsupported.lisp) uses a dynamic key on a heterogeneous
   closed object. Type checking rejects the lookup.
