@@ -22,4 +22,8 @@ and the [roadmap](../roadmap.md) for priorities.
 - [Valen](valen.md) — lessons from Rust interop and integration tests.
 - [I/O and storage](io-storage.md) — filesystem models and access to host capabilities.
 
+## User interface hosts
+
+- [GPUI](gpui.md) — a GPU-rendered desktop adapter, shared session and proof of concept.
+
 For implementation history, see the [design plans](../../.agents/plans/).

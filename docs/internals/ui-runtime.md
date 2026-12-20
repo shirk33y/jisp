@@ -115,6 +115,9 @@ as explicitly. This is a contract/prototyping host, not a GUI backend; a future
 platform adapter owns retained-widget mount/update/dispose operations and maps
 only supported style tokens and capabilities.
 
+For a concrete candidate and proposed implementation sequence, see the
+[GPUI native backend research](../research/gpui.md). It is not an implemented host.
+
 ## Server rendering and hydration
 
 `render_ssr(source)` and `PlaygroundSession.ssr()` return the versioned
